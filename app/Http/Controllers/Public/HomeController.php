@@ -31,16 +31,22 @@ class HomeController extends Controller
         $villageOfficials = VillageOfficial::orderBy('sort_order', 'ASC')->limit(4)->get();
 
         // Total Seluruh Penduduk
-        $totalResidents = Resident::count();
+        $totalResidents = Resident::where('status', 'Aktif')->count();
 
         // Total Penduduk Laki-Laki
-        $totalMaleResidents = Resident::where('gender', 'Laki-laki')->count();
+        $totalMaleResidents = Resident::where('status', 'Aktif')
+            ->where('gender', 'Laki-laki')
+            ->count();
 
         // Total Penduduk Perempuan
-        $totalFemaleResidents = Resident::where('gender', 'Perempuan')->count();
+        $totalFemaleResidents = Resident::where('status', 'Aktif')
+            ->where('gender', 'Perempuan')
+            ->count();
 
         // Total Kepala Keluarga
-        $totalHeadOfFamily = FamilyCard::whereNotNull('head_of_family_id')->count();
+        $totalHeadOfFamily = FamilyCard::where('status', 'Aktif')
+            ->whereNotNull('head_of_family_id')
+            ->count();
 
         // Postingan
         $posts = Post::with('category')->where('status', 'Terbit')->latest()->take(4)->get();

@@ -43,7 +43,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Membuat 10 kartu keluarga
-        FamilyCard::factory(50)->create()->each(function ($familyCard) {
+        FamilyCard::factory(100)->create()->each(function ($familyCard) {
 
             // Membuat 1 penduduk sebagai kepala keluarga
             $headOfFamily = Resident::factory()->create([

@@ -1,7 +1,7 @@
 @props(['content'])
 
 <p {{ $attributes->merge([
-    'class' => 'text-sm leading-6 sm:text-base',
+    'class' => 'text-sm text-gray-500 leading-6',
 ]) }}>
     {{ $content }}
 </p>

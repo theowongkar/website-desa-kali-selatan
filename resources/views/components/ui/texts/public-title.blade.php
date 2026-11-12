@@ -1,7 +1,7 @@
 @props(['title'])
 
 <h2 {{ $attributes->merge([
-    'class' => 'mb-4 text-xl font-bold text-primary sm:text-2xl lg:text-3xl',
+    'class' => 'text-xl font-bold tracking-tight sm:text-2xl',
 ]) }}>
     {{ $title }}
 </h2>

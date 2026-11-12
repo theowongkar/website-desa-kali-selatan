@@ -27,7 +27,7 @@
 <body class="font-sans">
     <div class="flex flex-col min-h-screen">
         {{-- Navbar --}}
-        <nav class="sticky top-0 z-30 border-b border-gray-600 bg-primary/95 shadow-lg" x-data="{ open: false }" x-cloak>
+        <nav class="sticky top-0 z-30 bg-primary/95 shadow-xl" x-data="{ open: false }" x-cloak>
             <div aria-label="Navigasi utama" class="container mx-auto py-2 px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between">
                     {{-- Logo dan Identitas Desa --}}
@@ -85,10 +85,10 @@
                                 </a>
                             </li>
                             <li @click="open = false">
-                                <a href="#"
+                                <a href="{{ route('infographic.resident') }}"
                                     class="block
                                   font-medium text-black text-sm lg:text-gray-100
-                                  lg:bg-transparent lg:hover:opacity-80 transition duration-200 {{ Route::is('#') ? 'animate-pulse' : 'border-transparent lg:text-gray-100' }}">
+                                  lg:bg-transparent lg:hover:opacity-80 transition duration-200 {{ Route::is('infographic.*') ? 'animate-pulse' : 'border-transparent lg:text-gray-100' }}">
                                     Infografis
                                 </a>
                             </li>
@@ -226,7 +226,7 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="#" class="transition hover:opacity-75">
+                                <a href="{{ route('infographic.resident') }}" class="transition hover:opacity-75">
                                     Infografis
                                 </a>
                             </li>

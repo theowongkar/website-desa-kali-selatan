@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable([
     'nik',
     'family_card_id',
+    'is_head_of_family',
     'name',
     'place_of_birth',
     'date_of_birth',

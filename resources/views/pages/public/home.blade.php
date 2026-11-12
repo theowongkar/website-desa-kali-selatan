@@ -133,7 +133,7 @@
                                 Profil Desa
                             </span>
                         </a>
-                        <a href="#"
+                        <a href="{{ route('infographic.resident') }}"
                             class="group overflow-hidden flex flex-col items-center justify-center
                               rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200 transition duration-300 hover:-translate-y-1
                               hover:shadow-md">
@@ -294,7 +294,7 @@
                         class="flex items-center justify-center bg-gradient-to-r from-primary to-primary/65 text-white text-3xl font-bold">
                         {{ $totalResidents }}
                     </span>
-                    <h3 class="flex items-center justify-center text-lg font-bold text-center px-2">
+                    <h3 class="flex items-center justify-center text-lg font-bold px-2">
                         Penduduk
                     </h3>
                 </div>
@@ -306,7 +306,7 @@
                         class="flex items-center justify-center bg-gradient-to-r from-primary to-primary/65 text-white text-3xl font-bold">
                         {{ $totalMaleResidents }}
                     </span>
-                    <h3 class="flex items-center justify-center text-lg font-bold text-center px-2">
+                    <h3 class="flex items-center justify-center text-lg font-bold px-2">
                         Laki-Laki
                     </h3>
                 </div>
@@ -318,7 +318,7 @@
                         class="flex items-center justify-center bg-gradient-to-r from-primary to-primary/65 text-white text-3xl font-bold">
                         {{ $totalHeadOfFamily }}
                     </span>
-                    <h3 class="flex items-center justify-center text-lg font-bold text-center px-2">
+                    <h3 class="flex items-center justify-center text-lg font-bold px-2">
                         Kepala Keluarga
                     </h3>
                 </div>
@@ -330,7 +330,7 @@
                         class="flex items-center justify-center bg-gradient-to-r from-primary to-primary/65 text-white text-3xl font-bold">
                         {{ $totalFemaleResidents }}
                     </span>
-                    <h3 class="flex items-center justify-center text-lg font-bold text-center px-2">
+                    <h3 class="flex items-center justify-center text-lg font-bold px-2">
                         Perempuan
                     </h3>
                 </div>
