@@ -23,7 +23,6 @@
                 <h3 class="font-semibold">
                     {{ $title }}
                 </h3>
-
                 <button type="button" @click="open = false"
                     class="cursor-pointer text-gray-400 transition hover:text-gray-700">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"

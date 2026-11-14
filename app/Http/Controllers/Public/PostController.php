@@ -37,7 +37,7 @@ class PostController extends Controller
                 fn($query) => $query->orderByDesc('views_count'),
                 fn($query) => $query->latest()
             )
-            ->paginate(20)
+            ->paginate(15)
             ->withQueryString();
 
         return view('pages.public.posts.index', compact('title', 'posts', 'categories'));

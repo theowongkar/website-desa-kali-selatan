@@ -12,13 +12,13 @@
         'warning' => 'bg-yellow-100 text-yellow-700 border border-yellow-200',
         'danger' => 'bg-red-100 text-red-700 border border-red-200',
         'info' => 'bg-blue-100 text-blue-700 border border-blue-200',
-        'invisible' => 'bg-white/10 text-white border border-white/20 backdrop-blur-sm',
+        'transparent' => 'bg-white/10 text-white border border-white/20 backdrop-blur-sm',
     ];
 @endphp
 
 <span
     {{ $attributes->class([
-        'inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold',
+        'inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-full',
         $variants[$variant] ?? $variants['default'],
     ]) }}>
     {{ $slot }}

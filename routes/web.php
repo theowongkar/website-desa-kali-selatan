@@ -1,12 +1,19 @@
 <?php
 
-use App\Http\Controllers\Public\HomeController;
-use App\Http\Controllers\Public\Infographic\ResidentController;
-use App\Http\Controllers\Public\PostController;
+use App\Http\Controllers\Public\HomeController as PublicHomeController;
+use App\Http\Controllers\Public\PostController as PublicPostController;
+use App\Http\Controllers\Public\Infographic\ResidentController as PublicResidentController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [HomeController::class, 'home'])->name('home');
-Route::get('/profil-desa', [HomeController::class, 'about'])->name('about');
-Route::get('/postingan', [PostController::class, 'index'])->name('post.index');
-Route::get('/postingan/{slug}', [PostController::class, 'show'])->name('post.show');
-Route::get('/infografis/penduduk', [ResidentController::class, 'index'])->name('infographic.resident');
+// Beranda
+Route::get('/', [PublicHomeController::class, 'home'])->name('home');
+
+// Profil Desa
+Route::get('/profil-desa', [PublicHomeController::class, 'about'])->name('about');
+
+// Postingan
+Route::get('/postingan', [PublicPostController::class, 'index'])->name('post.index');
+Route::get('/postingan/{slug}', [PublicPostController::class, 'show'])->name('post.show');
+
+// Infografis
+Route::get('/infografis/penduduk', [PublicResidentController::class, 'index'])->name('infographic.resident');

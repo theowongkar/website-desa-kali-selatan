@@ -13,7 +13,7 @@ class ResidentController extends Controller
     public function index()
     {
         // Judul Halaman
-        $title = 'Infografis';
+        $title = 'Infografis Penduduk';
 
         // Ambil seluruh penduduk aktif
         $activeResidents = Resident::query()

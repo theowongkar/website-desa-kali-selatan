@@ -4,24 +4,24 @@
     <x-slot name="title">{{ $title }}</x-slot>
 
     {{-- Halaman Postingan --}}
-    <div class="bg-gray-100">
+    <div class="min-h-screen bg-slate-50">
         {{-- Hero Image --}}
-        <section>
-            <div class="relative h-44 sm:h-56 lg:h-64 w-full">
-                {{-- Gambar Banner --}}
-                <div class="absolute inset-0">
-                    <img src="{{ asset('assets/images/post-banner.jpg') }}" alt="Banner Postingan"
-                        class="h-full w-full object-cover object-center">
-                    <div class="absolute inset-0 bg-black/70"></div>
-                </div>
+        <header class="relative isolate z-10 bg-primary">
+            {{-- Dekorasi Background --}}
+            <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden opacity-10">
+                <div class="absolute -right-20 -top-32 size-96 rounded-full border-30 border-white"></div>
+                <div class="absolute -bottom-48 -left-20 size-96 rounded-full border-30 border-white"></div>
+                <div class="absolute right-1/3 top-1/2 size-48 -translate-y-1/2 rounded-full bg-white/10 blur-3xl"></div>
+            </div>
 
-                {{-- Judul & Filter --}}
-                <div class="absolute inset-0 z-10 flex flex-col items-center justify-center px-6">
-                    <h1 class="mb-5 text-xl font-bold text-white uppercase sm:text-3xl lg:text-4xl">
-                        Postingan
-                    </h1>
+            {{-- Konten Header --}}
+            <x-layouts.container>
+                <div class="flex flex-col justify-center items-center space-y-2">
+                    <x-ui.texts.title content="Postingan" />
+                    <x-ui.texts.paragraph class="text-red-50 text-center"
+                        content="Temukan informasi, berita, dan kegiatan terbaru Desa Kali Selatan." />
                     <form action="{{ route('post.index') }}" method="GET"
-                        class="flex w-full max-w-xl items-center gap-2" x-data @change="$el.requestSubmit()">
+                        class="flex items-center gap-2 w-full max-w-xl mt-2" x-data @change="$el.requestSubmit()">
                         <x-ui.modals.dropdown title="Filter Postingan" align="left">
                             <x-slot:trigger>
                                 <x-ui.buttons.button type="button" variant="outline" class="bg-white"
@@ -53,31 +53,38 @@
                             <x-ui.forms.input name="search" placeholder="Cari postingan..." :value="request('search')"
                                 autocomplete="off" class="bg-white" />
                         </div>
-                        <x-ui.buttons.button type="submit"
-                            class="py-2.5 border border-gray-300">Cari</x-ui.buttons.button>
+                        <x-ui.buttons.button type="submit" variant="accent">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="1.5" stroke="currentColor" class="size-5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                            </svg>
+                        </x-ui.buttons.button>
                     </form>
                 </div>
-            </div>
-        </section>
+            </x-layouts.container>
+        </header>
 
-        {{-- Postingan --}}
+        {{-- Bagian Postingan --}}
         <x-layouts.container>
-            {{-- Isi Konten --}}
-            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                @forelse ($posts as $post)
-                    <x-ui.cards.post-card :post="$post" class="h-full" />
-                @empty
-                    <x-ui.alerts.empty-state title="Belum ada postingan" message="Postingan desa belum tersedia."
-                        class="col-span-full" />
-                @endforelse
-            </div>
-
-            {{-- Paginasi --}}
-            @if ($posts->hasPages())
-                <div class="mt-8">
-                    {{ $posts->links() }}
+            <section>
+                {{-- Isi Konten --}}
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    @forelse ($posts as $post)
+                        <x-ui.cards.post-card :post="$post" class="h-full" />
+                    @empty
+                        <x-ui.alerts.empty-state title="Belum ada postingan" message="Postingan desa belum tersedia."
+                            class="col-span-full" />
+                    @endforelse
                 </div>
-            @endif
+
+                {{-- Paginasi --}}
+                @if ($posts->hasPages())
+                    <div class="mt-8">
+                        {{ $posts->links() }}
+                    </div>
+                @endif
+            </section>
         </x-layouts.container>
     </div>
 
