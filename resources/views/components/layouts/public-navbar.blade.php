@@ -70,7 +70,7 @@
                         </a>
                     </li>
                     <li @click="open = false">
-                        <a href="#"
+                        <a href="{{ route('login') }}"
                             class="flex items-center justify-center rounded-full
                                   bg-accent px-4 py-1 font-bold text-sm
                                   text-secondary transition hover:bg-secondary hover:text-accent">
