@@ -17,23 +17,48 @@
             {{-- Konten Header --}}
             <x-layouts.container>
                 <div class="flex flex-col justify-center items-center space-y-2">
-                    <x-ui.texts.title content="Postingan" />
+                    <x-ui.texts.title variant="inverse" content="Postingan" />
                     <x-ui.texts.paragraph class="text-red-50 text-center"
                         content="Temukan informasi, berita, dan kegiatan terbaru Desa Kali Selatan." />
-                    <form action="{{ route('post.index') }}" method="GET"
-                        class="flex items-center gap-2 w-full max-w-xl mt-2" x-data @change="$el.requestSubmit()">
+                    <form action="{{ route('post.index') }}" method="GET" x-data="{
+                        timer: null,
+                    
+                        search() {
+                            clearTimeout(this.timer);
+                    
+                            this.timer = setTimeout(() => {
+                                this.$refs.searchForm.requestSubmit();
+                            }, 400);
+                        }
+                    }" x-ref="searchForm"
+                        @submit.prevent="
+        fetch($el.action + '?' + new URLSearchParams(new FormData($el)), {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('post-results').innerHTML = data.html;
+
+            const url = new URL($el.action);
+            url.search = new URLSearchParams(new FormData($el));
+            window.history.pushState({}, '', url);
+        })
+        .catch(error => console.error(error));
+    "
+                        @input="search()" @change="search()" class="mt-2 flex w-full max-w-xl items-center gap-2">
                         <x-ui.modals.dropdown title="Filter Postingan" align="left">
                             <x-slot:trigger>
                                 <x-ui.buttons.button type="button" variant="outline" class="bg-white"
                                     @click="open = !open">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                        stroke-width="1.5" stroke="currentColor" class="size-5 sm:size:4">
+                                        stroke-width="1.5" stroke="currentColor" class="size-5">
                                         <path stroke-linecap="round" stroke-linejoin="round"
                                             d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
                                     </svg>
-                                    <span class="hidden sm:block">
-                                        Filter
-                                    </span>
+                                    <span class="hidden sm:block">Filter</span>
                                 </x-ui.buttons.button>
                             </x-slot:trigger>
                             <x-ui.forms.select name="category">
@@ -53,37 +78,16 @@
                             <x-ui.forms.input name="search" placeholder="Cari postingan..." :value="request('search')"
                                 autocomplete="off" class="bg-white" />
                         </div>
-                        <x-ui.buttons.button type="submit" variant="accent">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke-width="1.5" stroke="currentColor" class="size-5">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                            </svg>
-                        </x-ui.buttons.button>
                     </form>
+
                 </div>
             </x-layouts.container>
         </header>
 
         {{-- Bagian Postingan --}}
         <x-layouts.container>
-            <section>
-                {{-- Isi Konten --}}
-                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                    @forelse ($posts as $post)
-                        <x-ui.cards.post-card :post="$post" class="h-full" />
-                    @empty
-                        <x-ui.alerts.empty-state title="Belum ada postingan" message="Postingan desa belum tersedia."
-                            class="col-span-full" />
-                    @endforelse
-                </div>
-
-                {{-- Paginasi --}}
-                @if ($posts->hasPages())
-                    <div class="mt-8">
-                        {{ $posts->links() }}
-                    </div>
-                @endif
+            <section id="post-results">
+                @include('pages.public.posts.partials.list')
             </section>
         </x-layouts.container>
     </div>

@@ -14,7 +14,7 @@
             <section>
                 {{-- Section Heading --}}
                 <div class="mb-5">
-                    <x-ui.texts.section-title content="Ringkasan Data" />
+                    <x-ui.texts.eyebrow content="Ringkasan Data" />
                     <x-ui.texts.subtitle content="Statistik Kependudukan" />
                     <x-ui.texts.paragraph
                         content="Gambaran umum jumlah penduduk dan kepala keluarga di Desa Kali Selatan." />
@@ -68,7 +68,7 @@
             <section>
                 {{-- Section Heading --}}
                 <div class="mb-5">
-                    <x-ui.texts.section-title content="Demografi" />
+                    <x-ui.texts.eyebrow content="Demografi" />
                     <x-ui.texts.subtitle content="Kelompok Umur" />
                     <x-ui.texts.paragraph content="Komposisi penduduk berdasarkan kelompok umur dan jenis kelamin." />
                 </div>
@@ -78,8 +78,7 @@
                     <div class="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                         <div>
                             <x-ui.texts.article-title content="Piramida Penduduk" />
-                            <x-ui.texts.paragraph class="text-xs sm:text-xs"
-                                content="Perbandingan jumlah penduduk laki-laki dan perempuan." />
+                            <x-ui.texts.description content="Perbandingan jumlah penduduk laki-laki dan perempuan." />
                         </div>
                         <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-600">
                             <span class="inline-flex items-center gap-2">
@@ -104,7 +103,7 @@
             <section>
                 {{-- Section Heading --}}
                 <div class="mb-5">
-                    <x-ui.texts.section-title content="Sosial Ekonomi" />
+                    <x-ui.texts.eyebrow content="Sosial Ekonomi" />
                     <x-ui.texts.subtitle content="Pekerjaan Penduduk" />
                     <x-ui.texts.paragraph content="Distribusi penduduk berdasarkan jenis pekerjaan." />
                 </div>
@@ -113,8 +112,7 @@
                 <x-ui.cards.card class="p-5 hover:translate-y-0">
                     <div class="mb-5">
                         <x-ui.texts.article-title content="Distribusi Pekerjaan" />
-                        <x-ui.texts.paragraph class="text-xs sm:text-xs"
-                            content="Jumlah penduduk aktif pada setiap jenis pekerjaan." />
+                        <x-ui.texts.description content="Jumlah penduduk aktif pada setiap jenis pekerjaan." />
                     </div>
                     <div id="occupationChartWrapper" class="relative w-full">
                         <canvas id="occupationChart"></canvas>
@@ -128,7 +126,7 @@
             <section>
                 {{-- Section Heading --}}
                 <div class="mb-5">
-                    <x-ui.texts.section-title content="Data Sosial" />
+                    <x-ui.texts.eyebrow content="Data Sosial" />
                     <x-ui.texts.subtitle content="Karakteristik Penduduk" />
                     <x-ui.texts.paragraph content="Informasi penduduk berdasarkan kategori sosial dan kesehatan." />
                 </div>
@@ -139,8 +137,7 @@
                     <x-ui.cards.card class="min-w-0 overflow-hidden p-5">
                         <div class="mb-5">
                             <x-ui.texts.article-title content="Status Perkawinan" />
-                            <x-ui.texts.paragraph class="text-xs sm:text-xs"
-                                content="Distribusi penduduk berdasarkan status perkawinan." />
+                            <x-ui.texts.description content="Distribusi penduduk berdasarkan status perkawinan." />
                         </div>
                         <div class="relative mx-auto h-64 w-full max-w-sm">
                             <canvas id="maritalChart"></canvas>
@@ -151,8 +148,7 @@
                     <x-ui.cards.card class="min-w-0 overflow-hidden p-5">
                         <div class="mb-5">
                             <x-ui.texts.article-title content="Agama" />
-                            <x-ui.texts.paragraph class="text-xs sm:text-xs"
-                                content="Distribusi penduduk berdasarkan agama." />
+                            <x-ui.texts.description content="Distribusi penduduk berdasarkan agama." />
                         </div>
                         <div class="relative mx-auto h-64 w-full max-w-sm">
                             <canvas id="religionChart"></canvas>
@@ -163,8 +159,7 @@
                     <x-ui.cards.card class="min-w-0 overflow-hidden p-5">
                         <div class="mb-5">
                             <x-ui.texts.article-title content="Golongan Darah" />
-                            <x-ui.texts.paragraph class="text-xs sm:text-xs"
-                                content="Distribusi penduduk berdasarkan golongan darah." />
+                            <x-ui.texts.description content="Distribusi penduduk berdasarkan golongan darah." />
                         </div>
                         <div class="relative mx-auto h-64 w-full max-w-sm">
                             <canvas id="bloodChart"></canvas>

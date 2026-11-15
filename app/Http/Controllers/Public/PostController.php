@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Cache;
 
 class PostController extends Controller
 {
+
     public function index(Request $request)
     {
         // Judul Halaman
@@ -39,6 +40,13 @@ class PostController extends Controller
             )
             ->paginate(15)
             ->withQueryString();
+
+        // AJAX
+        if ($request->ajax()) {
+            return response()->json([
+                'html' => view('pages.public.posts.partials.list', compact('posts'))->render(),
+            ]);
+        }
 
         return view('pages.public.posts.index', compact('title', 'posts', 'categories'));
     }

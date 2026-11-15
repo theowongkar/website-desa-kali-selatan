@@ -27,11 +27,8 @@
                                 <span class="size-2 rounded-full bg-accent"></span>
                                 {{ $post->category->name }}
                             </x-ui.badges.badge>
-                            <h1
-                                class="text-black text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-                                {{ $post->title }}
-                            </h1>
-                            <x-ui.texts.paragraph
+                            <x-ui.texts.title content="{{ $post->title }}" />
+                            <x-ui.texts.description
                                 content="Informasi dan kabar terbaru seputar kegiatan serta perkembangan Desa Kali Selatan." />
                         </div>
 
@@ -152,7 +149,7 @@
             <section>
                 {{-- Header Galeri --}}
                 <div class="mb-5">
-                    <x-ui.texts.section-title content="Dokumentasi" />
+                    <x-ui.texts.eyebrow content="Dokumentasi" />
                     <x-ui.texts.subtitle content="Galeri Kegiatan" />
                     <x-ui.texts.paragraph
                         content="Dokumentasi foto yang berkaitan dengan informasi dan kegiatan ini." />

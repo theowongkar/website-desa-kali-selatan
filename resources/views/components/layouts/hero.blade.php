@@ -21,7 +21,7 @@
                     {{ $badge }}
                 </x-ui.badges.badge>
             @endif
-            <x-ui.texts.title :content="$title" />
+            <x-ui.texts.title variant="inverse" :content="$title" />
             @if ($description)
                 <x-ui.texts.paragraph class="text-red-50" :content="$description" />
             @endif

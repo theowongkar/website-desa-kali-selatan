@@ -1,5 +1,5 @@
 <nav class="sticky top-0 z-30 bg-primary/95 shadow-xl" x-data="{ open: false }" x-cloak>
-    <div aria-label="Navigasi utama" class="container mx-auto py-2 px-8 sm:px-12 lg:px-14">
+    <div aria-label="Navigasi utama" class="container mx-auto py-2 px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between">
             {{-- Logo dan Identitas Desa --}}
             <a href="{{ route('home') }}" class="flex items-center gap-2" aria-label="Beranda Desa Kali Selatan">
@@ -9,7 +9,7 @@
                     <span class="truncate text-sm font-bold tracking-tight leading-tight text-white sm:text-md">
                         Desa Kali Selatan
                     </span>
-                    <span class="text-xs text-gray-200">
+                    <span class="text-xs text-gray-100">
                         Kabupaten Minahasa
                     </span>
                 </div>
@@ -37,45 +37,65 @@
                         lg:static lg:block lg:border-0 lg:bg-transparent
                         lg:p-0 lg:shadow-none">
                 <ul class="flex flex-col gap-4 lg:flex-row lg:items-center">
+                    @php
+                        $menus = [
+                            [
+                                'label' => 'Beranda',
+                                'route' => 'home',
+                                'active' => ['home'],
+                            ],
+                            [
+                                'label' => 'Profil Desa',
+                                'route' => 'about',
+                                'active' => ['about'],
+                            ],
+                            [
+                                'label' => 'Infografis',
+                                'route' => 'infographic.resident',
+                                'active' => ['infographic.*'],
+                            ],
+                            [
+                                'label' => 'Postingan',
+                                'route' => 'post.index',
+                                'active' => ['post.*'],
+                            ],
+                        ];
+                    @endphp
+
+                    @foreach ($menus as $menu)
+                        @php
+                            $active = Route::is(...$menu['active']);
+                        @endphp
+
+                        <li @click="open = false">
+                            <a href="{{ route($menu['route']) }}" @class([
+                                'group relative block py-1 text-sm font-medium transition-colors duration-200',
+                                'text-primary lg:text-white' => $active,
+                                'text-black hover:text-primary lg:text-white lg:hover:text-white' => !$active,
+                            ])
+                                @if ($active) aria-current="page" @endif>
+                                {{ $menu['label'] }}
+                                <span @class([
+                                    'hidden lg:block absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-accent transition-transform duration-300',
+                                    'scale-x-100' => $active,
+                                    'scale-x-0 group-hover:scale-x-80' => !$active,
+                                ])></span>
+                            </a>
+                        </li>
+                    @endforeach
+
                     <li @click="open = false">
-                        <a href="{{ route('home') }}"
-                            class="block
-                                  font-medium text-black text-sm lg:text-gray-50
-                                  lg:bg-transparent lg:hover:opacity-80 transition duration-200 {{ Route::is('home') ? 'animate-pulse' : 'border-transparent lg:text-gray-50' }}">
-                            Beranda
-                        </a>
-                    </li>
-                    <li @click="open = false">
-                        <a href="{{ route('about') }}"
-                            class="block
-                                  font-medium text-black text-sm lg:text-gray-50
-                                  lg:bg-transparent lg:hover:opacity-80 transition duration-200 {{ Route::is('about') ? 'animate-pulse' : 'border-transparent lg:text-gray-50' }}">
-                            Profil Desa
-                        </a>
-                    </li>
-                    <li @click="open = false">
-                        <a href="{{ route('infographic.resident') }}"
-                            class="block
-                                  font-medium text-black text-sm lg:text-gray-50
-                                  lg:bg-transparent lg:hover:opacity-80 transition duration-200 {{ Route::is('infographic.*') ? 'animate-pulse' : 'border-transparent lg:text-gray-50' }}">
-                            Infografis
-                        </a>
-                    </li>
-                    <li @click="open = false">
-                        <a href="{{ route('post.index') }}"
-                            class="block
-                                  font-medium text-black text-sm lg:text-gray-50
-                                  lg:bg-transparent lg:hover:opacity-80 transition duration-200 {{ Route::is('post.*') ? 'animate-pulse' : 'border-transparent lg:text-gray-50' }}">
-                            Postingan
-                        </a>
-                    </li>
-                    <li @click="open = false">
-                        <a href="{{ route('login') }}"
-                            class="flex items-center justify-center rounded-full
-                                  bg-accent px-4 py-1 font-bold text-sm
-                                  text-secondary transition hover:bg-secondary hover:text-accent">
-                            Login
-                        </a>
+                        @auth
+                            <a href="{{ route('dashboard') }}"
+                                class="flex items-center justify-center rounded-full bg-accent px-4 py-1 text-sm font-bold text-secondary transition hover:bg-secondary hover:text-accent">
+                                Dashboard
+                            </a>
+                        @else
+                            <a href="{{ route('login') }}"
+                                class="flex items-center justify-center rounded-full bg-accent px-4 py-1 text-sm font-bold text-secondary transition hover:bg-secondary hover:text-accent">
+                                Login
+                            </a>
+                        @endauth
                     </li>
                 </ul>
             </div>

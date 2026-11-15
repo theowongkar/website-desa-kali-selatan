@@ -19,10 +19,10 @@
     {{-- Informasi Post --}}
     <div class="flex flex-1 flex-col gap-3 p-5">
         {{-- Metadata --}}
-        <div class="flex flex-wrap items-center gap-5">
+        <div class="flex flex-wrap items-center gap-3">
             {{-- Tanggal --}}
             <time datetime="{{ $post->created_at->toDateString() }}"
-                class="inline-flex items-center gap-1.5 text-xs text-gray-500">
+                class="inline-flex items-center gap-1 text-xs text-gray-500">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                     stroke="currentColor" class="size-4 shrink-0">
                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -32,7 +32,7 @@
             </time>
 
             {{-- Jumlah Views --}}
-            <span class="inline-flex items-center gap-1.5 text-xs text-gray-500">
+            <span class="inline-flex items-center gap-1 text-xs text-gray-500">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                     stroke="currentColor" class="size-4 shrink-0">
                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -46,7 +46,7 @@
         {{-- Konten --}}
         <article class="space-y-2">
             <x-ui.texts.article-title class="line-clamp-2" :content="$post->title" />
-            <x-ui.texts.paragraph class="line-clamp-3 leading-snug" :content="$post->excerpt ?: strip_tags($post->content)" />
+            <x-ui.texts.description class="line-clamp-3 leading-snug" :content="$post->excerpt ?: strip_tags($post->content)" />
         </article>
 
         {{-- Footer --}}

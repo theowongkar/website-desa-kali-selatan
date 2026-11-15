@@ -22,7 +22,7 @@
     {{-- Konten --}}
     <div class="max-w-md space-y-2">
         <x-ui.texts.article-title content="{{ $title }}" />
-        <x-ui.texts.paragraph content="{{ $message }}" />
+        <x-ui.texts.description content="{{ $message }}" />
     </div>
 
     {{-- Tombol Opsional --}}

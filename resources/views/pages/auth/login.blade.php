@@ -30,13 +30,13 @@
                                 d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" />
                         </svg>
                     </div>
-                    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-gray-400">
+                    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-gray-200">
                         Sistem Informasi Desa
                     </p>
                     <h1 class="mt-4 text-4xl font-bold tracking-tight">
                         Desa {{ $villageProfile->village }}
                     </h1>
-                    <p class="mt-5 max-w-sm text-sm leading-relaxed text-gray-400">
+                    <p class="mt-5 max-w-sm text-sm leading-relaxed text-gray-300">
                         Perluas Jangkauan, Lakukan Percepatan Pelayanan Dengan smart system terintegrasi.
                     </p>
                 </div>
@@ -47,7 +47,7 @@
                     <p class="text-sm font-medium text-gray-50">
                         Pelayanan Publik Digital
                     </p>
-                    <p class="mt-1 text-xs text-gray-400">
+                    <p class="mt-1 text-xs text-gray-300">
                         Mewujudkan tata kelola pemerintahan desa yang transparan dan terpercaya.
                     </p>
                 </div>
@@ -77,7 +77,7 @@
                             </p>
                         </div>
                     </div>
-                    <x-ui.texts.section-title content="Selamat Datang" />
+                    <x-ui.texts.eyebrow content="Selamat Datang" />
                     <x-ui.texts.subtitle content="Masuk ke Akun Anda" />
                     <x-ui.texts.paragraph
                         content="Silakan masukkan email dan kata sandi untuk mengakses halaman administrasi desa." />

@@ -1,6 +1,5 @@
 @props(['title', 'value' => 0, 'description' => null, 'color' => 'red'])
 
-
 @php
     $colors = [
         'red' => [
@@ -138,11 +137,11 @@
     <div class="relative flex items-start justify-between gap-3">
         <div class="min-w-0">
             <x-ui.texts.article-title :content="$title" />
-            <p class="mt-3 text-3xl font-bold tracking-tight text-black sm:text-4xl">
+            <p class="mt-2 text-3xl font-bold tracking-tight text-black sm:text-4xl">
                 {{ number_format($value, 0, ',', '.') }}
             </p>
             @if ($description)
-                <x-ui.texts.paragraph class="mt-1 text-sm sm:text-sm" content="{{ $description }}" />
+                <x-ui.texts.description content="{{ $description }}" />
             @endif
         </div>
         <div
