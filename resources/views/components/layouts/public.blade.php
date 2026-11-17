@@ -37,6 +37,9 @@
         {{-- Footer --}}
         <x-layouts.public-footer />
     </div>
+
+    {{-- Script --}}
+    @stack('scripts')
 </body>
 
 </html>

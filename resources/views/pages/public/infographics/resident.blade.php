@@ -134,7 +134,7 @@
                 {{-- Doughnut Charts --}}
                 <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
                     {{-- Status Perkawinan --}}
-                    <x-ui.cards.card class="min-w-0 overflow-hidden p-5">
+                    <x-ui.cards.card class="min-w-0 p-5">
                         <div class="mb-5">
                             <x-ui.texts.article-title content="Status Perkawinan" />
                             <x-ui.texts.description content="Distribusi penduduk berdasarkan status perkawinan." />
@@ -145,7 +145,7 @@
                     </x-ui.cards.card>
 
                     {{-- Agama --}}
-                    <x-ui.cards.card class="min-w-0 overflow-hidden p-5">
+                    <x-ui.cards.card class="min-w-0 p-5">
                         <div class="mb-5">
                             <x-ui.texts.article-title content="Agama" />
                             <x-ui.texts.description content="Distribusi penduduk berdasarkan agama." />
@@ -156,7 +156,7 @@
                     </x-ui.cards.card>
 
                     {{-- Golongan Darah --}}
-                    <x-ui.cards.card class="min-w-0 overflow-hidden p-5">
+                    <x-ui.cards.card class="min-w-0 p-5">
                         <div class="mb-5">
                             <x-ui.texts.article-title content="Golongan Darah" />
                             <x-ui.texts.description content="Distribusi penduduk berdasarkan golongan darah." />
@@ -171,312 +171,314 @@
     </div>
 
     {{-- Script --}}
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const chartData = {{ Illuminate\Support\Js::from($charts) }};
+    @push('scripts')
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const chartData = {{ Illuminate\Support\Js::from($charts) }};
 
-            // Pallet Warna
-            const palette = [
-                '#B22222',
-                '#3B82F6',
-                '#D4AF37',
-                '#16A34A',
-                '#9333EA',
-                '#EA580C',
-                '#0891B2',
-                '#DB2777',
-                '#64748B',
-            ];
-            const maleColor = '#3B82F6';
-            const femaleColor = '#EC4899';
-            const primaryColor = '#B22222';
+                // Pallet Warna
+                const palette = [
+                    '#B22222',
+                    '#3B82F6',
+                    '#D4AF37',
+                    '#16A34A',
+                    '#9333EA',
+                    '#EA580C',
+                    '#0891B2',
+                    '#DB2777',
+                    '#64748B',
+                ];
+                const maleColor = '#3B82F6';
+                const femaleColor = '#EC4899';
+                const primaryColor = '#B22222';
 
-            // Default Chart
-            Chart.defaults.font.family = 'Plus Jakarta Sans, sans-serif';
-            Chart.defaults.font.size = 12;
-            Chart.defaults.color = '#4B5563';
-            const commonOptions = {
-                responsive: true,
-                maintainAspectRatio: false,
-                animation: {
-                    duration: 800,
-                    easing: 'easeOutQuart',
-                },
-                plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: {
-                            usePointStyle: true,
-                            pointStyle: 'circle',
-                            boxWidth: 8,
-                            boxHeight: 8,
-                            padding: 20,
-                            color: '#475569',
-                            font: {
-                                size: 11,
-                                weight: '500',
+                // Default Chart
+                Chart.defaults.font.family = 'Plus Jakarta Sans, sans-serif';
+                Chart.defaults.font.size = 12;
+                Chart.defaults.color = '#4B5563';
+                const commonOptions = {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: {
+                        duration: 800,
+                        easing: 'easeOutQuart',
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                usePointStyle: true,
+                                pointStyle: 'circle',
+                                boxWidth: 8,
+                                boxHeight: 8,
+                                padding: 20,
+                                color: '#475569',
+                                font: {
+                                    size: 11,
+                                    weight: '500',
+                                },
                             },
                         },
+                        tooltip: {
+                            backgroundColor: '#1E293B',
+                            titleColor: '#FFFFFF',
+                            bodyColor: '#E2E8F0',
+                            padding: 12,
+                            cornerRadius: 8,
+                            displayColors: true,
+                            boxPadding: 4,
+                        },
                     },
-                    tooltip: {
-                        backgroundColor: '#1E293B',
-                        titleColor: '#FFFFFF',
-                        bodyColor: '#E2E8F0',
-                        padding: 12,
-                        cornerRadius: 8,
-                        displayColors: true,
-                        boxPadding: 4,
-                    },
-                },
-            };
+                };
 
-            // Format Angka
-            function formatNumber(value) {
-                return Number(value).toLocaleString('id-ID');
-            }
+                // Format Angka
+                function formatNumber(value) {
+                    return Number(value).toLocaleString('id-ID');
+                }
 
-            // Piramida Penduduk
-            const ageCanvas = document.getElementById('ageChart');
-            if (ageCanvas) {
-                const maleData = chartData.age.male.map(value => -Number(value));
-                const femaleData = chartData.age.female.map(value => Number(value));
-                const maxAgeCount = Math.max(
-                    1,
-                    ...chartData.age.male.map(Number),
-                    ...chartData.age.female.map(Number)
-                );
-                const ageAxisLimit = Math.ceil(maxAgeCount * 1.15);
-                new Chart(ageCanvas, {
-                    type: 'bar',
-                    data: {
-                        labels: chartData.age.labels,
-                        datasets: [{
-                                label: 'Laki-laki',
-                                data: maleData,
-                                backgroundColor: maleColor,
-                                hoverBackgroundColor: '#2563EB',
-                                borderRadius: 4,
+                // Piramida Penduduk
+                const ageCanvas = document.getElementById('ageChart');
+                if (ageCanvas) {
+                    const maleData = chartData.age.male.map(value => -Number(value));
+                    const femaleData = chartData.age.female.map(value => Number(value));
+                    const maxAgeCount = Math.max(
+                        1,
+                        ...chartData.age.male.map(Number),
+                        ...chartData.age.female.map(Number)
+                    );
+                    const ageAxisLimit = Math.ceil(maxAgeCount * 1.15);
+                    new Chart(ageCanvas, {
+                        type: 'bar',
+                        data: {
+                            labels: chartData.age.labels,
+                            datasets: [{
+                                    label: 'Laki-laki',
+                                    data: maleData,
+                                    backgroundColor: maleColor,
+                                    hoverBackgroundColor: '#2563EB',
+                                    borderRadius: 4,
+                                    borderSkipped: false,
+                                    barThickness: 20,
+                                    grouped: false,
+                                },
+                                {
+                                    label: 'Perempuan',
+                                    data: femaleData,
+                                    backgroundColor: femaleColor,
+                                    hoverBackgroundColor: '#DB2777',
+                                    borderRadius: 4,
+                                    borderSkipped: false,
+                                    barThickness: 20,
+                                    grouped: false,
+                                },
+                            ],
+                        },
+                        options: {
+                            ...commonOptions,
+                            indexAxis: 'y',
+                            layout: {
+                                padding: {
+                                    top: 8,
+                                    bottom: 8,
+                                    left: 4,
+                                    right: 4,
+                                },
+                            },
+                            plugins: {
+                                ...commonOptions.plugins,
+                                legend: {
+                                    display: false,
+                                },
+                                tooltip: {
+                                    ...commonOptions.plugins.tooltip,
+                                    callbacks: {
+                                        label: function(context) {
+                                            return `${context.dataset.label}: ${formatNumber(Math.abs(context.raw))} jiwa`;
+                                        },
+                                    },
+                                },
+                            },
+                            scales: {
+                                x: {
+                                    min: -ageAxisLimit,
+                                    max: ageAxisLimit,
+                                    grid: {
+                                        color: function(context) {
+                                            return context.tick.value === 0 ?
+                                                '#94A3B8' :
+                                                '#F1F5F9';
+                                        },
+                                        lineWidth: function(context) {
+                                            return context.tick.value === 0 ? 1.5 : 1;
+                                        },
+                                    },
+                                    border: {
+                                        display: false,
+                                    },
+                                    ticks: {
+                                        color: '#64748B',
+                                        precision: 0,
+                                        padding: 8,
+
+                                        callback: function(value) {
+                                            return formatNumber(Math.abs(value));
+                                        },
+                                    },
+                                },
+                                y: {
+                                    offset: true,
+                                    grid: {
+                                        display: false,
+                                    },
+                                    border: {
+                                        display: false,
+                                    },
+                                    ticks: {
+                                        color: '#475569',
+                                        padding: 8,
+                                        font: {
+                                            size: 11,
+                                            weight: '500',
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    });
+                }
+
+                // Pekerjaan Penduduk
+                const occupationCanvas = document.getElementById('occupationChart');
+                if (occupationCanvas) {
+                    const occupationCount = chartData.occupation.labels.length;
+                    const occupationHeight = Math.max(
+                        22,
+                        occupationCount * 2.375 + 2.5
+                    );
+                    document.getElementById('occupationChartWrapper').style.height =
+                        `${occupationHeight}rem`;
+                    new Chart(occupationCanvas, {
+                        type: 'bar',
+                        data: {
+                            labels: chartData.occupation.labels,
+                            datasets: [{
+                                label: 'Jumlah Penduduk',
+                                data: chartData.occupation.data,
+                                backgroundColor: primaryColor,
+                                hoverBackgroundColor: '#941F1F',
+                                borderRadius: 5,
                                 borderSkipped: false,
-                                barThickness: 20,
-                                grouped: false,
-                            },
-                            {
-                                label: 'Perempuan',
-                                data: femaleData,
-                                backgroundColor: femaleColor,
-                                hoverBackgroundColor: '#DB2777',
-                                borderRadius: 4,
-                                borderSkipped: false,
-                                barThickness: 20,
-                                grouped: false,
-                            },
-                        ],
-                    },
-                    options: {
-                        ...commonOptions,
-                        indexAxis: 'y',
-                        layout: {
-                            padding: {
-                                top: 8,
-                                bottom: 8,
-                                left: 4,
-                                right: 4,
-                            },
+                                maxBarThickness: 26,
+                            }, ],
                         },
-                        plugins: {
-                            ...commonOptions.plugins,
-                            legend: {
-                                display: false,
-                            },
-                            tooltip: {
-                                ...commonOptions.plugins.tooltip,
-                                callbacks: {
-                                    label: function(context) {
-                                        return `${context.dataset.label}: ${formatNumber(Math.abs(context.raw))} jiwa`;
-                                    },
-                                },
-                            },
-                        },
-                        scales: {
-                            x: {
-                                min: -ageAxisLimit,
-                                max: ageAxisLimit,
-                                grid: {
-                                    color: function(context) {
-                                        return context.tick.value === 0 ?
-                                            '#94A3B8' :
-                                            '#F1F5F9';
-                                    },
-                                    lineWidth: function(context) {
-                                        return context.tick.value === 0 ? 1.5 : 1;
-                                    },
-                                },
-                                border: {
+                        options: {
+                            ...commonOptions,
+                            indexAxis: 'y',
+                            plugins: {
+                                ...commonOptions.plugins,
+                                legend: {
                                     display: false,
                                 },
-                                ticks: {
-                                    color: '#64748B',
-                                    precision: 0,
-                                    padding: 8,
+                                tooltip: {
+                                    ...commonOptions.plugins.tooltip,
+                                    callbacks: {
+                                        label: function(context) {
+                                            return ` ${formatNumber(context.raw)} jiwa`;
+                                        },
+                                    },
+                                },
+                            },
+                            scales: {
+                                x: {
+                                    beginAtZero: true,
+                                    grid: {
+                                        color: '#F1F5F9',
+                                    },
+                                    border: {
+                                        display: false,
+                                    },
+                                    ticks: {
+                                        precision: 0,
+                                        padding: 8,
+                                    },
+                                },
+                                y: {
+                                    offset: true,
+                                    grid: {
+                                        display: false,
+                                    },
+                                    border: {
+                                        display: false,
+                                    },
+                                    ticks: {
+                                        color: '#475569',
+                                        padding: 8,
+                                        font: {
+                                            size: 11,
+                                            weight: '500',
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    });
+                }
 
-                                    callback: function(value) {
-                                        return formatNumber(Math.abs(value));
-                                    },
-                                },
+                // Fungsi DoughnutChart
+                function createDoughnutChart(canvasId, dataset) {
+                    const canvas = document.getElementById(canvasId);
+                    if (!canvas) return;
+                    new Chart(canvas, {
+                        type: 'doughnut',
+                        data: {
+                            labels: dataset.labels,
+                            datasets: [{
+                                data: dataset.data,
+                                backgroundColor: palette,
+                                hoverOffset: 7,
+                                borderWidth: 3,
+                                borderColor: '#FFFFFF',
+                                borderRadius: 3,
+                                spacing: 2,
+                            }, ],
+                        },
+                        options: {
+                            ...commonOptions,
+                            cutout: '68%',
+                            layout: {
+                                padding: 8,
                             },
-                            y: {
-                                offset: true,
-                                grid: {
-                                    display: false,
-                                },
-                                border: {
-                                    display: false,
-                                },
-                                ticks: {
-                                    color: '#475569',
-                                    padding: 8,
-                                    font: {
-                                        size: 11,
-                                        weight: '500',
-                                    },
+                            plugins: {
+                                ...commonOptions.plugins,
+                                legend: {
+                                    ...commonOptions.plugins.legend,
+                                    position: 'bottom',
                                 },
                             },
                         },
-                    },
-                });
-            }
+                    });
+                }
 
-            // Pekerjaan Penduduk
-            const occupationCanvas = document.getElementById('occupationChart');
-            if (occupationCanvas) {
-                const occupationCount = chartData.occupation.labels.length;
-                const occupationHeight = Math.max(
-                    22,
-                    occupationCount * 2.375 + 2.5
+                // Status Perkawinan
+                createDoughnutChart(
+                    'maritalChart',
+                    chartData.marital
                 );
-                document.getElementById('occupationChartWrapper').style.height =
-                    `${occupationHeight}rem`;
-                new Chart(occupationCanvas, {
-                    type: 'bar',
-                    data: {
-                        labels: chartData.occupation.labels,
-                        datasets: [{
-                            label: 'Jumlah Penduduk',
-                            data: chartData.occupation.data,
-                            backgroundColor: primaryColor,
-                            hoverBackgroundColor: '#941F1F',
-                            borderRadius: 5,
-                            borderSkipped: false,
-                            maxBarThickness: 26,
-                        }, ],
-                    },
-                    options: {
-                        ...commonOptions,
-                        indexAxis: 'y',
-                        plugins: {
-                            ...commonOptions.plugins,
-                            legend: {
-                                display: false,
-                            },
-                            tooltip: {
-                                ...commonOptions.plugins.tooltip,
-                                callbacks: {
-                                    label: function(context) {
-                                        return ` ${formatNumber(context.raw)} jiwa`;
-                                    },
-                                },
-                            },
-                        },
-                        scales: {
-                            x: {
-                                beginAtZero: true,
-                                grid: {
-                                    color: '#F1F5F9',
-                                },
-                                border: {
-                                    display: false,
-                                },
-                                ticks: {
-                                    precision: 0,
-                                    padding: 8,
-                                },
-                            },
-                            y: {
-                                offset: true,
-                                grid: {
-                                    display: false,
-                                },
-                                border: {
-                                    display: false,
-                                },
-                                ticks: {
-                                    color: '#475569',
-                                    padding: 8,
-                                    font: {
-                                        size: 11,
-                                        weight: '500',
-                                    },
-                                },
-                            },
-                        },
-                    },
-                });
-            }
 
-            // Fungsi DoughnutChart
-            function createDoughnutChart(canvasId, dataset) {
-                const canvas = document.getElementById(canvasId);
-                if (!canvas) return;
-                new Chart(canvas, {
-                    type: 'doughnut',
-                    data: {
-                        labels: dataset.labels,
-                        datasets: [{
-                            data: dataset.data,
-                            backgroundColor: palette,
-                            hoverOffset: 7,
-                            borderWidth: 3,
-                            borderColor: '#FFFFFF',
-                            borderRadius: 3,
-                            spacing: 2,
-                        }, ],
-                    },
-                    options: {
-                        ...commonOptions,
-                        cutout: '68%',
-                        layout: {
-                            padding: 8,
-                        },
-                        plugins: {
-                            ...commonOptions.plugins,
-                            legend: {
-                                ...commonOptions.plugins.legend,
-                                position: 'bottom',
-                            },
-                        },
-                    },
-                });
-            }
+                // Agama
+                createDoughnutChart(
+                    'religionChart',
+                    chartData.religion
+                );
 
-            // Status Perkawinan
-            createDoughnutChart(
-                'maritalChart',
-                chartData.marital
-            );
+                // Golongan Darah
+                createDoughnutChart(
+                    'bloodChart',
+                    chartData.blood
+                );
 
-            // Agama
-            createDoughnutChart(
-                'religionChart',
-                chartData.religion
-            );
-
-            // Golongan Darah
-            createDoughnutChart(
-                'bloodChart',
-                chartData.blood
-            );
-
-        });
-    </script>
+            });
+        </script>
+    @endpush
 
 </x-layouts.public>

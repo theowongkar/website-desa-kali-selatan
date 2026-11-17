@@ -9,7 +9,7 @@
 
 <h3
     {{ $attributes->class([
-        'text-md font-semibold leading-snug tracking-tight sm:text-lg',
+        'text-sm font-semibold leading-snug tracking-tight sm:text-base',
         $variants[$variant] ?? $variants['default'],
     ]) }}>
     {{ $content }}

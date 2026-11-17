@@ -6,11 +6,15 @@
     {{-- Halaman Postingan --}}
     <div class="min-h-screen bg-slate-50">
         {{-- Hero Image --}}
-        <header class="relative isolate z-10 bg-primary">
+        <header class="group relative isolate z-10 bg-primary">
             {{-- Dekorasi Background --}}
             <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden opacity-10">
-                <div class="absolute -right-20 -top-32 size-96 rounded-full border-30 border-white"></div>
-                <div class="absolute -bottom-48 -left-20 size-96 rounded-full border-30 border-white"></div>
+                <div
+                    class="absolute -right-20 -top-32 size-96 rounded-full border-30 border-white transition-transform duration-200 group-hover:scale-110">
+                </div>
+                <div
+                    class="absolute -bottom-48 -left-20 size-96 rounded-full border-30 border-white transition-transform duration-200 group-hover:scale-110">
+                </div>
                 <div class="absolute right-1/3 top-1/2 size-48 -translate-y-1/2 rounded-full bg-white/10 blur-3xl"></div>
             </div>
 
@@ -28,7 +32,7 @@
                     
                             this.timer = setTimeout(() => {
                                 this.$refs.searchForm.requestSubmit();
-                            }, 400);
+                            }, 150);
                         }
                     }" x-ref="searchForm"
                         @submit.prevent="
@@ -79,7 +83,6 @@
                                 autocomplete="off" class="bg-white" />
                         </div>
                     </form>
-
                 </div>
             </x-layouts.container>
         </header>
