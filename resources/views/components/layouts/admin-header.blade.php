@@ -1,7 +1,7 @@
 @props(['title' => 'Dashboard'])
 
 <header
-    class="sticky top-0 z-30 flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8 border-b border-gray-200 bg-white/85 backdrop-blur">
+    class="sticky top-0 z-50 flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8 border-b border-gray-200 bg-white/90 backdrop-blur">
     {{-- Header Kiri --}}
     <div class="flex min-w-0 items-center gap-2">
         <button type="button" @click="sidebarOpen = true"
@@ -38,54 +38,49 @@
         <div class="h-7 w-px bg-gray-200"></div>
 
         {{-- User Profile --}}
-        <div class="relative">
-            <button type="button" @click="userMenuOpen = !userMenuOpen" :aria-expanded="userMenuOpen"
-                class="flex items-center gap-2 rounded-lg p-1.5 transition hover:bg-gray-100 sm:gap-3">
-                <div
-                    class="flex size-9 shrink-0 items-center justify-center rounded-full bg-red-100 text-sm font-semibold text-primary">
-                    {{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}
-                </div>
-                <div class="hidden text-left sm:block">
-                    <p class="text-xs font-semibold text-gray-900">
-                        {{ Str::limit(auth()->user()->name, 12) }}
-                    </p>
-                    <p class="text-[11px] text-gray-600">
-                        {{ auth()->user()->role }}
-                    </p>
-                </div>
-                <svg class="hidden size-4 text-gray-500 sm:block" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <path d="m6 9 6 6 6-6" />
-                </svg>
-            </button>
-
-            {{-- Profile Dropdown --}}
-            <div x-cloak x-show="userMenuOpen" x-transition.origin.top.right @click.outside="userMenuOpen = false"
-                class="absolute right-0 mt-3 w-56 overflow-hidden rounded-xl border border-gray-200 bg-white py-2 shadow-lg">
-                <div class="border-b border-gray-100 px-4 py-3">
-                    <p class="truncate text-md font-semibold text-gray-900">
-                        {{ auth()->user()->name ?? 'Administrator' }}
-                    </p>
-                    <p class="truncate text-xs text-gray-600">
-                        {{ auth()->user()->email ?? '' }}
-                    </p>
-                </div>
-                <a href="{{ route('home') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+        <x-ui.modals.dropdown title="{{ auth()->user()->name }}" subtitle="{{ auth()->user()->email }}" align="right"
+            width="w-60">
+            <x-slot:trigger>
+                <button type="button"
+                    class="flex items-center gap-2 rounded-lg p-1.5 cursor-pointer transition hover:bg-gray-100 sm:gap-3">
+                    <div
+                        class="flex size-9 shrink-0 items-center justify-center rounded-full bg-red-100 text-sm font-semibold text-primary">
+                        {{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}
+                    </div>
+                    <div class="hidden text-left sm:block">
+                        <p class="text-xs font-semibold text-gray-900">
+                            {{ Str::limit(auth()->user()->name, 12) }}
+                        </p>
+                        <p class="text-[11px] text-gray-600">
+                            {{ auth()->user()->role }}
+                        </p>
+                    </div>
+                    <svg class="hidden size-4 text-gray-500 sm:block" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </button>
+            </x-slot:trigger>
+            <div>
+                <a href="{{ route('home') }}"
+                    class="block rounded-lg px-4 py-2 text-sm text-gray-700 transition hover:bg-gray-50">
                     Beranda
                 </a>
-                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                <a href="{{ route('profile.edit') }}"
+                    class="block rounded-lg px-4 py-2 text-sm text-gray-700 transition hover:bg-gray-50">
                     Profil Saya
                 </a>
-                <div class="my-1 border-t border-gray-100"></div>
+            </div>
+            <div class="border-t border-gray-100">
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
 
                     <button type="submit"
-                        class="w-full px-4 py-2.5 text-left text-sm font-medium text-red-600 hover:bg-red-50">
+                        class="w-full px-4 py-3 text-left text-sm font-medium text-red-600 cursor-pointer transition hover:bg-red-50">
                         Keluar
                     </button>
                 </form>
             </div>
-        </div>
+        </x-ui.modals.dropdown>
     </div>
 </header>

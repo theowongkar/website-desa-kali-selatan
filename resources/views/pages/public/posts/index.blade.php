@@ -26,10 +26,10 @@
                         content="Temukan informasi, berita, dan kegiatan terbaru Desa Kali Selatan." />
                     <form action="{{ route('post.index') }}" method="GET" x-data="{
                         timer: null,
-                    
+
                         search() {
                             clearTimeout(this.timer);
-                    
+
                             this.timer = setTimeout(() => {
                                 this.$refs.searchForm.requestSubmit();
                             }, 150);
@@ -55,8 +55,7 @@
                         @input="search()" @change="search()" class="mt-2 flex w-full max-w-xl items-center gap-2">
                         <x-ui.modals.dropdown title="Filter Postingan" align="left">
                             <x-slot:trigger>
-                                <x-ui.buttons.button type="button" variant="outline" class="bg-white"
-                                    @click="open = !open">
+                                <x-ui.buttons.button type="button" variant="outline" class="bg-white">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.5" stroke="currentColor" class="size-5">
                                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -65,17 +64,20 @@
                                     <span class="hidden sm:block">Filter</span>
                                 </x-ui.buttons.button>
                             </x-slot:trigger>
-                            <x-ui.forms.select name="category">
-                                <option value="">Semua Kategori</option>
-                                @foreach ($categories as $category)
-                                    <option value="{{ $category->slug }}" @selected(request('category') === $category->slug)>
-                                        {{ $category->name }}
-                                    </option>
-                                @endforeach
-                            </x-ui.forms.select>
-                            <div>
-                                <x-ui.forms.radio name="sort" label="Terbaru" value="latest" :checked="request('sort', 'latest') === 'latest'" />
-                                <x-ui.forms.radio name="sort" label="Populer" value="popular" :checked="request('sort') === 'popular'" />
+                            <div class="p-4 space-y-4">
+                                <x-ui.forms.select name="category">
+                                    <option value="">Semua Kategori</option>
+                                    @foreach ($categories as $category)
+                                        <option value="{{ $category->slug }}" @selected(request('category') === $category->slug)>
+                                            {{ $category->name }}
+                                        </option>
+                                    @endforeach
+                                </x-ui.forms.select>
+                                <div>
+                                    <x-ui.forms.radio name="sort" label="Terbaru" value="latest" :checked="request('sort', 'latest') === 'latest'" />
+                                    <x-ui.forms.radio name="sort" label="Populer" value="popular"
+                                        :checked="request('sort') === 'popular'" />
+                                </div>
                             </div>
                         </x-ui.modals.dropdown>
                         <div class="flex-1">

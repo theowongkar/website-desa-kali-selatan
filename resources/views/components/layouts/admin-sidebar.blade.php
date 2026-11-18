@@ -99,8 +99,8 @@
                 'items' => [
                     [
                         'label' => 'Profil Saya',
-                        'route' => 'home',
-                        'active' => ['#'],
+                        'route' => 'profile.edit',
+                        'active' => ['profile.*'],
                     ],
                     [
                         'label' => 'Pengaturan',

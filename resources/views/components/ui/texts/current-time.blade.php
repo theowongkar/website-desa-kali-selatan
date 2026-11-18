@@ -2,8 +2,7 @@
     'format' => 'd/m/Y, H:i:s',
 ])
 
-<span {{ $attributes->merge(['class' => 'text-sm font-medium text-gray-800']) }} data-current-date-time
-    data-format="{{ $format }}">
+<span {{ $attributes->merge(['class' => 'text-sm']) }} data-current-date-time data-format="{{ $format }}">
     {{ now()->format($format) }}
 </span>
 

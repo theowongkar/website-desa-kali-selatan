@@ -24,21 +24,24 @@
 </head>
 
 <body class="font-sans antialiased">
+
     <div x-data="{ sidebarOpen: false, userMenuOpen: false }" @keydown.escape.window="sidebarOpen = false; userMenuOpen = false"
         class="min-h-screen">
-
         {{-- Sidebar --}}
         <x-layouts.admin-sidebar />
 
         {{-- Layout Utama --}}
-        <div class="min-h-screen lg:pl-64">
+        <div class="flex min-h-screen flex-col lg:pl-64">
             {{-- Header --}}
             <x-layouts.admin-header title="{{ $title }}" />
 
             {{-- Konten --}}
-            <main class="bg-gray-100/60">
+            <main id="main-content" class="relative flex-1 bg-gray-100/60">
                 {{ $slot }}
             </main>
+
+            {{-- Footer --}}
+            <x-layouts.admin-footer />
         </div>
     </div>
 

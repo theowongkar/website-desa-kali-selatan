@@ -1,10 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Profile\ProfileController;
 use App\Http\Controllers\Public\HomeController as PublicHomeController;
 use App\Http\Controllers\Public\Infographic\ResidentController as PublicResidentController;
 use App\Http\Controllers\Public\PostController as PublicPostController;
-use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use Illuminate\Support\Facades\Route;
 
 // Beranda
@@ -30,6 +31,12 @@ Route::middleware('auth')->group(function () {
     // Logout
     Route::post('/logout', [LoginController::class, 'logout'])->middleware('throttle:5,5')->name('logout');
 
-    // Login
+    // Profil
+    Route::get('/profile', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
+
+    // Dashboard
     Route::get('/dashboard', [AdminDashboardController::class, 'dashboard'])->name('dashboard');
 });
