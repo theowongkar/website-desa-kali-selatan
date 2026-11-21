@@ -4,7 +4,7 @@
     <x-slot name="title">{{ $title }}</x-slot>
 
     {{-- Halaman Ubah Profil --}}
-    <x-layouts.container layout="admin" class="pt-4 space-y-5 sm:pt-6 lg:pt-8">
+    <x-layouts.container layout="admin" class="space-y-4">
         {{-- Pesan Sukses --}}
         @if (session('success'))
             <x-ui.alerts.alert type="success" title="Berhasil">
@@ -13,6 +13,13 @@
         @endif
 
         {{-- Pesan Error --}}
+        @if (session('error'))
+            <x-ui.alerts.alert type="error" title="Gagal">
+                {{ session('error') }}
+            </x-ui.alerts.alert>
+        @endif
+
+        {{-- Pesan Validasi --}}
         @if ($errors->any())
             <x-ui.alerts.alert type="error" title="Terdapat Kesalahan Validasi">
                 <ul class="list-inside list-disc space-y-1">
@@ -49,7 +56,7 @@
                     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <x-ui.forms.input name="name" label="Nama Pengguna" :value="old('name', auth()->user()->name)" />
                         <x-ui.forms.input name="email" label="Alamat Email" type="email" :value="old('email', auth()->user()->email)" />
-                        <x-ui.forms.input name="role" label="Role" :value="auth()->user()->role" disabled />
+                        <x-ui.forms.input name="role" label="Role Pengguna" :value="auth()->user()->role" disabled />
                         <x-ui.forms.input name="status" label="Status Akun" :value="auth()->user()->status ? 'Aktif' : 'Tidak Aktif'" disabled />
                     </div>
                 </section>
@@ -104,7 +111,7 @@
                     <x-ui.modals.popup title="Konfirmasi Password"
                         subtitle="Masukkan password lama untuk menyimpan perubahan.">
                         <x-slot:trigger>
-                            <x-ui.buttons.button type="button" variant="success">
+                            <x-ui.buttons.button type="button" variant="success" class="w-full">
                                 Simpan Perubahan
                             </x-ui.buttons.button>
                         </x-slot:trigger>

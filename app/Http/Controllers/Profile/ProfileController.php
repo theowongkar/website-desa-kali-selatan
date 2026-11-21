@@ -31,7 +31,6 @@ class ProfileController extends Controller
                 'string',
                 'max:255',
             ],
-
             'email' => [
                 'required',
                 'string',
@@ -39,12 +38,10 @@ class ProfileController extends Controller
                 'max:255',
                 Rule::unique('users', 'email')->ignore($user->id),
             ],
-
             'current_password' => [
                 'required',
                 'current_password',
             ],
-
             'password' => [
                 'nullable',
                 'string',

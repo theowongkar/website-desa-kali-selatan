@@ -4,7 +4,7 @@
     <x-slot name="title">{{ $title }}</x-slot>
 
     {{-- Halaman Profil Desa --}}
-    <x-layouts.container layout="admin" class="pt-4 space-y-5 sm:pt-6 lg:pt-8">
+    <x-layouts.container layout="admin" class="space-y-5">
         {{-- Header --}}
         <section>
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -43,19 +43,19 @@
                                 Aktif
                             </span>
                         </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-500">Tanggal</span>
-                            <span class="text-sm font-medium text-gray-800">
+                        <div class="flex items-center justify-between gap-7">
+                            <span class="text-sm text-gray-500 shrink-0">Tanggal</span>
+                            <span class="truncate text-sm font-medium text-gray-800">
                                 <x-ui.texts.current-time format="d/m/Y, H:i:s" />
                             </span>
                         </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Nama Desa</span>
-                            <span class="text-sm font-medium text-gray-800">{{ $villageName }}</span>
+                        <div class="flex items-center justify-between gap-7">
+                            <span class="text-sm text-gray-600 shrink-0">Nama Desa</span>
+                            <span class="truncate text-sm font-medium text-gray-800">{{ $villageName }}</span>
                         </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Kepala Desa</span>
-                            <span class="text-sm font-medium text-gray-800">{{ $villageHead }}</span>
+                        <div class="flex items-center justify-between gap-7">
+                            <span class="text-sm text-gray-600 shrink-0">Kepala Desa</span>
+                            <span class="truncate text-sm font-medium text-gray-800">{{ $villageHead }}</span>
                         </div>
                     </div>
                 </x-ui.cards.card>

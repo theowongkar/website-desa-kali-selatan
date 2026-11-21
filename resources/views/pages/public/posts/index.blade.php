@@ -24,35 +24,9 @@
                     <x-ui.texts.title variant="inverse" content="Postingan" />
                     <x-ui.texts.paragraph class="text-red-50 text-center"
                         content="Temukan informasi, berita, dan kegiatan terbaru Desa Kali Selatan." />
-                    <form action="{{ route('post.index') }}" method="GET" x-data="{
-                        timer: null,
-
-                        search() {
-                            clearTimeout(this.timer);
-
-                            this.timer = setTimeout(() => {
-                                this.$refs.searchForm.requestSubmit();
-                            }, 150);
-                        }
-                    }" x-ref="searchForm"
-                        @submit.prevent="
-        fetch($el.action + '?' + new URLSearchParams(new FormData($el)), {
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                'Accept': 'application/json',
-            }
-        })
-        .then(response => response.json())
-        .then(data => {
-            document.getElementById('post-results').innerHTML = data.html;
-
-            const url = new URL($el.action);
-            url.search = new URLSearchParams(new FormData($el));
-            window.history.pushState({}, '', url);
-        })
-        .catch(error => console.error(error));
-    "
-                        @input="search()" @change="search()" class="mt-2 flex w-full max-w-xl items-center gap-2">
+                    <form action="{{ route('post.index') }}" method="GET" x-data="ajaxFilter('post-results')" x-ref="searchForm"
+                        @submit.prevent="fetchResults()" @input="search()" @change="search()"
+                        class="mt-2 flex w-full max-w-xl items-center gap-2">
                         <x-ui.modals.dropdown title="Filter Postingan" align="left">
                             <x-slot:trigger>
                                 <x-ui.buttons.button type="button" variant="outline" class="bg-white">

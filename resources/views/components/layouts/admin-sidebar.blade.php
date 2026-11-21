@@ -39,8 +39,8 @@
                     ],
                     [
                         'label' => 'Pengguna',
-                        'route' => 'home',
-                        'active' => ['#'],
+                        'route' => 'admin.user.index',
+                        'active' => ['admin.user.*'],
                     ],
                 ],
             ],

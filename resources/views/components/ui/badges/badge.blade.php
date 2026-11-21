@@ -1,5 +1,6 @@
 @props([
     'variant' => 'default',
+    'size' => 'md',
 ])
 
 @php
@@ -14,12 +15,19 @@
         'info' => 'bg-blue-100 text-blue-700 border border-blue-200',
         'transparent' => 'bg-white/10 text-white border border-white/20 backdrop-blur-sm',
     ];
+
+    $sizes = [
+        'sm' => 'px-3 py-0.5 text-[11px]',
+        'md' => 'px-3 py-1.5 text-xs',
+        'lg' => 'px-4 py-2 text-sm',
+    ];
 @endphp
 
 <span
     {{ $attributes->class([
-        'inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-full',
+        'inline-flex items-center rounded-full font-semibold',
         $variants[$variant] ?? $variants['default'],
+        $sizes[$size] ?? $sizes['md'],
     ]) }}>
     {{ $slot }}
 </span>

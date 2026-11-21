@@ -11,8 +11,9 @@
         'secondary' => 'bg-secondary text-gray-200 border-secondary hover:bg-secondary/90',
         'accent' => 'bg-accent text-black bg-accent hover:bg-accent/90',
         'outline' => 'border-gray-300 text-gray-800 hover:bg-gray-50',
-        'danger' => 'bg-red-600 text-white border-red-600 hover:bg-red-700',
         'success' => 'bg-green-600 text-white border-green-600 hover:bg-green-700',
+        'danger' => 'bg-red-600 text-white border-red-600 hover:bg-red-700',
+        'info' => 'bg-blue-600 text-white border-blue-600 hover:bg-blue-700',
     ];
 
     $sizes = [
