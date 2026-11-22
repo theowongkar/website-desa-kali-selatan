@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 
@@ -156,15 +157,19 @@ class UserController extends Controller
             ],
         ]);
 
-        // Update Password Jika Diisi
-        if (!empty($validated['password'])) {
-            $validated['password'] = Hash::make($validated['password']);
-        } else {
+        // Periksa Apakah Password Diubah
+        $passwordChanged = !empty($validated['password']);
+        if (!$passwordChanged) {
             unset($validated['password']);
         }
 
-        // Update Data
+        // Update Data User
         $user->update($validated);
+
+        // Logout User Jika Password Berubah
+        if ($passwordChanged) {
+            DB::table('sessions')->where('user_id', $user->id)->delete();
+        }
 
         return redirect()->route('admin.user.index')->with('success', 'Pengguna berhasil diperbarui.');
     }

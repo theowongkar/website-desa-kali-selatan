@@ -16,7 +16,10 @@
     @forelse ($users as $user)
         <tr class="transition-colors hover:bg-gray-50">
             <td class="px-2 py-1 text-center">{{ $users->firstItem() + $loop->index }}</td>
-            <td class="px-2 py-1 font-medium">{{ $user->name }}</td>
+            <td class="px-2 py-1">
+                <p class="font-medium line-clamp-1">{{ $user->name }}</p>
+                <p class="text-gray-400 text-xs">{{ $user->created_at->format('d M Y') }}</p>
+            </td>
             <td class="px-2 py-1">{{ $user->email }}</td>
             <td class="px-2 py-1">{{ $user->role }}</td>
             <td class="px-2 py-1">
@@ -70,7 +73,6 @@
             </td>
         </tr>
     @endforelse
-
 </x-ui.tables.table>
 
 {{-- Pagination --}}

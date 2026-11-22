@@ -7,6 +7,8 @@ use App\Http\Controllers\Public\PostController as PublicPostController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\PostCategoryController as AdminPostCategoryController;
+use App\Http\Controllers\Admin\PostController as AdminPostController;
 use Illuminate\Support\Facades\Route;
 
 // Beranda
@@ -46,4 +48,20 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/pengguna/{user}/ubah', [AdminUserController::class, 'edit'])->name('admin.user.edit');
     Route::put('/admin/pengguna/{user}/ubah', [AdminUserController::class, 'update'])->name('admin.user.update');
     Route::delete('/admin/pengguna/{user}/hapus', [AdminUserController::class, 'destroy'])->name('admin.user.destroy');
+
+    // Postingan
+    Route::get('/admin/postingan', [AdminPostController::class, 'index'])->name('admin.post.index');
+    Route::get('/admin/postingan/tambah', [AdminPostController::class, 'create'])->name('admin.post.create');
+    Route::post('/admin/postingan/tambah', [AdminPostController::class, 'store'])->name('admin.post.store');
+    Route::get('/admin/postingan/{post}/ubah', [AdminPostController::class, 'edit'])->name('admin.post.edit');
+    Route::put('/admin/postingan/{post}/ubah', [AdminPostController::class, 'update'])->name('admin.post.update');
+    Route::delete('/admin/postingan/{post}/hapus', [AdminPostController::class, 'destroy'])->name('admin.post.destroy');
+
+    // Kategori Postingan
+    Route::get('/admin/kategori-postingan', [AdminPostCategoryController::class, 'index'])->name('admin.post-category.index');
+    Route::get('/admin/kategori-postingan/tambah', [AdminPostCategoryController::class, 'create'])->name('admin.post-category.create');
+    Route::post('/admin/kategori-postingan/tambah', [AdminPostCategoryController::class, 'store'])->name('admin.post-category.store');
+    Route::get('/admin/kategori-postingan/{post}/ubah', [AdminPostCategoryController::class, 'edit'])->name('admin.post-category.edit');
+    Route::put('/admin/kategori-postingan/{post}/ubah', [AdminPostCategoryController::class, 'update'])->name('admin.post-category.update');
+    Route::delete('/admin/kategori-postingan/{post}/hapus', [AdminPostCategoryController::class, 'destroy'])->name('admin.post-category.destroy');
 });

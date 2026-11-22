@@ -30,7 +30,7 @@
             </x-ui.alerts.alert>
         @endif
 
-        {{-- Tambah Pengguna --}}
+        {{-- Form Tambah Pengguna --}}
         <x-ui.cards.card class="p-5">
             <form action="{{ route('admin.user.store') }}" method="POST">
                 @csrf
@@ -55,9 +55,10 @@
                     {{-- Form Input --}}
                     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         {{-- Informasi Pengguna --}}
-                        <x-ui.forms.input name="name" label="Nama Pengguna" :value="old('name')" required />
+                        <x-ui.forms.input name="name" label="Nama Pengguna" :value="old('name')"
+                            placeholder="Masukkan nama..." required />
                         <x-ui.forms.input name="email" label="Alamat Email" type="email" :value="old('email')"
-                            required />
+                            placeholder="Masukkan alamat email..." required />
 
                         {{-- Hak Akses --}}
                         <x-ui.forms.select name="role" label="Role Pengguna" required>
@@ -99,7 +100,7 @@
                             Batal
                         </x-ui.buttons.button>
                         <x-ui.buttons.button type="submit" variant="success">
-                            Tambah Pengguna
+                            Simpan
                         </x-ui.buttons.button>
                     </div>
                 </div>

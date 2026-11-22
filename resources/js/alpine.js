@@ -1,5 +1,5 @@
 import Alpine from 'alpinejs'
-import ajaxFilter from './ajax-filter';
+import ajaxFilter from './ajax-filter'
 
 window.Alpine = Alpine
 

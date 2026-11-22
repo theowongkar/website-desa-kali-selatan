@@ -30,7 +30,7 @@
             </x-ui.alerts.alert>
         @endif
 
-        {{-- Edit Pengguna --}}
+        {{-- Form Edit Pengguna --}}
         <x-ui.cards.card class="p-5">
             <form action="{{ route('admin.user.update', $user) }}" method="POST">
                 @csrf
@@ -57,9 +57,10 @@
                     {{-- Form Input --}}
                     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         {{-- Informasi Pengguna --}}
-                        <x-ui.forms.input name="name" label="Nama Pengguna" :value="old('name', $user->name)" required />
+                        <x-ui.forms.input name="name" label="Nama Pengguna" :value="old('name', $user->name)"
+                            placeholder="Masukkan nama..." required />
                         <x-ui.forms.input name="email" label="Alamat Email" type="email" :value="old('email', $user->email)"
-                            required />
+                            placeholder="Masukkan alamat email..." required />
 
                         {{-- Hak Akses --}}
                         <x-ui.forms.select name="role" label="Role Pengguna" required>
@@ -74,10 +75,10 @@
                             </option>
                         </x-ui.forms.select>
                         <x-ui.forms.select name="status" label="Status Akun" required>
-                            <option value="1" @selected((string) old('status', $user->status) === '1')>
+                            <option value="1" @selected((string) old('status', (int) $user->status) === '1')>
                                 Aktif
                             </option>
-                            <option value="0" @selected((string) old('status', $user->status) === '0')>
+                            <option value="0" @selected((string) old('status', (int) $user->status) === '0')>
                                 Tidak Aktif
                             </option>
                         </x-ui.forms.select>
@@ -106,7 +107,7 @@
                             Batal
                         </x-ui.buttons.button>
                         <x-ui.buttons.button type="submit" variant="success">
-                            Simpan Perubahan
+                            Simpan
                         </x-ui.buttons.button>
                     </div>
                 </div>

@@ -84,8 +84,8 @@
                 'items' => [
                     [
                         'label' => 'Postingan',
-                        'route' => 'home',
-                        'active' => ['#'],
+                        'route' => 'admin.post.index',
+                        'active' => ['admin.post.*'],
                     ],
                     [
                         'label' => 'Kategori Postingan',

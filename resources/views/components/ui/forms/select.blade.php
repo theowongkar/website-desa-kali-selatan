@@ -1,8 +1,7 @@
-@props(['name', 'label' => null, 'value' => null, 'required' => false, 'disabled' => false])
+@props(['name', 'label' => null, 'required' => false, 'disabled' => false])
 
 @php
     $hasError = $errors->has($name);
-    $selected = old($name, $value);
 @endphp
 
 <div class="space-y-1.5">
@@ -28,6 +27,6 @@
         {{ $slot }}
     </select>
 
-    {{-- Pesan Eror --}}
+    {{-- Pesan Error --}}
     <x-ui.forms.error :name="$name" />
 </div>
