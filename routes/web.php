@@ -61,7 +61,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/kategori-postingan', [AdminPostCategoryController::class, 'index'])->name('admin.post-category.index');
     Route::get('/admin/kategori-postingan/tambah', [AdminPostCategoryController::class, 'create'])->name('admin.post-category.create');
     Route::post('/admin/kategori-postingan/tambah', [AdminPostCategoryController::class, 'store'])->name('admin.post-category.store');
-    Route::get('/admin/kategori-postingan/{post}/ubah', [AdminPostCategoryController::class, 'edit'])->name('admin.post-category.edit');
-    Route::put('/admin/kategori-postingan/{post}/ubah', [AdminPostCategoryController::class, 'update'])->name('admin.post-category.update');
-    Route::delete('/admin/kategori-postingan/{post}/hapus', [AdminPostCategoryController::class, 'destroy'])->name('admin.post-category.destroy');
+    Route::get('/admin/kategori-postingan/{post_category}/ubah', [AdminPostCategoryController::class, 'edit'])->name('admin.post-category.edit');
+    Route::put('/admin/kategori-postingan/{post_category}/ubah', [AdminPostCategoryController::class, 'update'])->name('admin.post-category.update');
+    Route::delete('/admin/kategori-postingan/{post_category}/hapus', [AdminPostCategoryController::class, 'destroy'])->name('admin.post-category.destroy');
 });

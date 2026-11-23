@@ -154,7 +154,7 @@
                             Batal
                         </x-ui.buttons.button>
                         <x-ui.buttons.button type="submit" variant="success">
-                            Simpan Perubahan
+                            Simpan
                         </x-ui.buttons.button>
                     </div>
                 </div>

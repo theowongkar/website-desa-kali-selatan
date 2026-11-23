@@ -89,8 +89,8 @@
                     ],
                     [
                         'label' => 'Kategori Postingan',
-                        'route' => 'home',
-                        'active' => ['#'],
+                        'route' => 'admin.post-category.index',
+                        'active' => ['admin.post-category.*'],
                     ],
                 ],
             ],
