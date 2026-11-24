@@ -151,7 +151,6 @@ class PostController extends Controller
         return redirect()->route('admin.post.index')->with('success', 'Postingan berhasil ditambahkan.');
     }
 
-
     public function edit(Post $post)
     {
         // Judul Halaman

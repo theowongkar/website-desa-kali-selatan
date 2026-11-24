@@ -8,5 +8,5 @@
 @endphp
 
 <p {{ $attributes->class(['text-sm leading-relaxed sm:text-base', $variants[$variant] ?? $variants['default']]) }}>
-    {{ $content }}
+    {!! $content !!}
 </p>

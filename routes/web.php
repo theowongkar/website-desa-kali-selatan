@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\PostCategoryController as AdminPostCategoryController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
+use App\Http\Controllers\Admin\VillageProfileController as AdminVillageProfileController;
 use Illuminate\Support\Facades\Route;
 
 // Beranda
@@ -64,4 +65,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/kategori-postingan/{post_category}/ubah', [AdminPostCategoryController::class, 'edit'])->name('admin.post-category.edit');
     Route::put('/admin/kategori-postingan/{post_category}/ubah', [AdminPostCategoryController::class, 'update'])->name('admin.post-category.update');
     Route::delete('/admin/kategori-postingan/{post_category}/hapus', [AdminPostCategoryController::class, 'destroy'])->name('admin.post-category.destroy');
+
+    // Profil Desa
+    Route::get('/admin/profil-desa/ubah', [AdminVillageProfileController::class, 'edit'])->name('admin.village-profile.edit');
+    Route::put('/admin/profil-desa/ubah', [AdminVillageProfileController::class, 'update'])->name('admin.village-profile.update');
 });

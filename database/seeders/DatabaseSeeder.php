@@ -85,7 +85,7 @@ class DatabaseSeeder extends Seeder
         }
 
         // Banner Desa
-        VillageBanner::factory(3)->create();
+        VillageBanner::factory(5)->create();
 
         // Kategori Postingan
         $postCategories = [

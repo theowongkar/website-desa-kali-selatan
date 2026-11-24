@@ -52,7 +52,8 @@
 
                     {{-- Sejarah Desa --}}
                     <div class="md:col-span-2">
-                        <div class="h-full rounded-xl border-l-4 border-primary bg-primary/4 p-5">
+                        <div
+                            class="h-full max-h-96 overflow-y-auto rounded-xl border-l-4 border-primary bg-primary/4 p-5">
                             <x-ui.texts.paragraph content="{!! $villageProfile->history !!}" />
                         </div>
                     </div>

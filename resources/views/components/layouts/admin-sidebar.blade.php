@@ -49,8 +49,8 @@
                 'items' => [
                     [
                         'label' => 'Profil Desa',
-                        'route' => 'home',
-                        'active' => ['#'],
+                        'route' => 'admin.village-profile.edit',
+                        'active' => ['admin.village-profile.edit'],
                     ],
                     [
                         'label' => 'Struktur Organisasi',

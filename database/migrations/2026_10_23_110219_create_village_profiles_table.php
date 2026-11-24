@@ -22,18 +22,18 @@ return new class extends Migration
             $table->string('postal_code', 5);
             $table->text('maps');
             $table->string('phone', 15)->nullable();
-            $table->string('email', 100)->nullable();
-            $table->string('website', 100)->nullable();
-            $table->string('youtube', 100)->nullable();
-            $table->string('tiktok', 100)->nullable();
-            $table->string('instagram', 100)->nullable();
-            $table->string('facebook', 100)->nullable();
+            $table->string('email')->nullable();
+            $table->string('website')->nullable();
+            $table->string('youtube')->nullable();
+            $table->string('tiktok')->nullable();
+            $table->string('instagram')->nullable();
+            $table->string('facebook')->nullable();
             $table->string('logo_path')->nullable();
             $table->string('photo_path')->nullable();
-            $table->text('description');
+            $table->longText('description');
             $table->longText('history');
-            $table->text('vision');
-            $table->text('mission');
+            $table->longText('vision');
+            $table->longText('mission');
             $table->timestamps();
         });
 
