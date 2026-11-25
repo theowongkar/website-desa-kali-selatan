@@ -54,8 +54,8 @@
                     ],
                     [
                         'label' => 'Struktur Organisasi',
-                        'route' => 'home',
-                        'active' => ['#'],
+                        'route' => 'admin.village-official.index',
+                        'active' => ['admin.village-official.*'],
                     ],
                     [
                         'label' => 'Banner',

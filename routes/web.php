@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\PostCategoryController as AdminPostCategoryController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\VillageProfileController as AdminVillageProfileController;
+use App\Http\Controllers\Admin\VillageOfficialController as AdminVillageOfficialController;
 use Illuminate\Support\Facades\Route;
 
 // Beranda
@@ -69,4 +70,12 @@ Route::middleware('auth')->group(function () {
     // Profil Desa
     Route::get('/admin/profil-desa/ubah', [AdminVillageProfileController::class, 'edit'])->name('admin.village-profile.edit');
     Route::put('/admin/profil-desa/ubah', [AdminVillageProfileController::class, 'update'])->name('admin.village-profile.update');
+
+    // Struktur Organisasi
+    Route::get('/admin/struktur-organisasi', [AdminVillageOfficialController::class, 'index'])->name('admin.village-official.index');
+    Route::get('/admin/struktur-organisasi/tambah', [AdminVillageOfficialController::class, 'create'])->name('admin.village-official.create');
+    Route::post('/admin/struktur-organisasi/tambah', [AdminVillageOfficialController::class, 'store'])->name('admin.village-official.store');
+    Route::get('/admin/struktur-organisasi/{village_official}/ubah', [AdminVillageOfficialController::class, 'edit'])->name('admin.village-official.edit');
+    Route::put('/admin/struktur-organisasi/{village_official}/ubah', [AdminVillageOfficialController::class, 'update'])->name('admin.village-official.update');
+    Route::delete('/admin/struktur-organisasi/{village_official}/hapus', [AdminVillageOfficialController::class, 'destroy'])->name('admin.village-official.destroy');
 });

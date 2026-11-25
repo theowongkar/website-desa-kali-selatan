@@ -80,7 +80,7 @@ class DatabaseSeeder extends Seeder
         foreach ($villageOfficialPositions as $sortOrder => $position) {
             VillageOfficial::factory()->create([
                 'position' => $position,
-                'sort_order' => $sortOrder,
+                'sort_order' => $sortOrder + 1,
             ]);
         }
 

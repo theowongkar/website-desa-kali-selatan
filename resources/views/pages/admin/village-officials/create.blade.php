@@ -1,0 +1,99 @@
+<x-layouts.admin>
+
+    {{-- Judul Halaman --}}
+    <x-slot name="title">{{ $title }}</x-slot>
+
+    {{-- Halaman Tambah Perangkat Desa --}}
+    <x-layouts.container layout="admin" class="space-y-4">
+        {{-- Pesan Sukses --}}
+        @if (session('success'))
+            <x-ui.alerts.alert type="success" title="Berhasil">
+                {{ session('success') }}
+            </x-ui.alerts.alert>
+        @endif
+
+        {{-- Pesan Error --}}
+        @if (session('error'))
+            <x-ui.alerts.alert type="error" title="Gagal">
+                {{ session('error') }}
+            </x-ui.alerts.alert>
+        @endif
+
+        {{-- Pesan Validasi --}}
+        @if ($errors->any())
+            <x-ui.alerts.alert type="error" title="Terdapat Kesalahan Validasi">
+                <ul class="list-inside list-disc space-y-1">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </x-ui.alerts.alert>
+        @endif
+
+        {{-- Form Tambah Perangkat Desa --}}
+        <x-ui.cards.card class="p-5">
+            <form action="{{ route('admin.village-official.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+
+                <section class="space-y-5">
+                    {{-- Header --}}
+                    <div class="flex items-start gap-3">
+                        <div class="flex shrink-0 items-center justify-center rounded-lg bg-blue-100 p-2 text-blue-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="1.5" stroke="currentColor" class="size-5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M15 19.128a9.38 9.38 0 0 0 3.375.622 9.337 9.337 0 0 0 3.375-.622M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.625 21a12.318 12.318 0 0 1-6.375-1.766v-.106a6.375 6.375 0 0 1 12.75 0ZM12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 3.375a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <x-ui.texts.article-title content="Tambah Perangkat Desa" />
+                            <x-ui.texts.description
+                                content="Tambahkan informasi perangkat desa untuk ditampilkan pada struktur organisasi." />
+                        </div>
+                    </div>
+
+                    {{-- Form Input --}}
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        {{-- Nama --}}
+                        <div class="sm:col-span-2">
+                            <x-ui.forms.input name="name" label="Nama Perangkat Desa"
+                                placeholder="Masukkan nama lengkap..." :value="old('name')" required />
+                        </div>
+
+                        {{-- Jabatan --}}
+                        <x-ui.forms.input name="position" label="Jabatan" placeholder="Contoh: Sekretaris Desa"
+                            :value="old('position')" required />
+
+                        {{-- Urutan --}}
+                        <x-ui.forms.input name="sort_order" label="Urutan Tampilan" type="number"
+                            placeholder="Contoh: 1" :value="old('sort_order', 1)" required />
+
+                        {{-- Foto --}}
+                        <div class="sm:col-span-2">
+                            <x-ui.forms.file-input name="photo" label="Foto Perangkat Desa"
+                                placeholder="Pilih foto perangkat desa" hint="JPG, JPEG, PNG, WEBP (Maks. 2 MB)"
+                                accept=".jpg,.jpeg,.png,.webp" />
+                        </div>
+                    </div>
+                </section>
+
+                {{-- Footer --}}
+                <div class="flex flex-col-reverse gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+                    <p class="text-xs text-gray-500">
+                        Pastikan nama, jabatan, dan urutan tampilan sudah benar.
+                    </p>
+                    <div class="flex flex-col-reverse gap-2 sm:flex-row">
+                        <x-ui.buttons.button type="button" variant="info"
+                            onclick="window.location.href='{{ route('admin.village-official.index') }}'">
+                            Batal
+                        </x-ui.buttons.button>
+                        <x-ui.buttons.button type="submit" variant="success">
+                            Simpan
+                        </x-ui.buttons.button>
+                    </div>
+                </div>
+            </form>
+        </x-ui.cards.card>
+    </x-layouts.container>
+
+</x-layouts.admin>

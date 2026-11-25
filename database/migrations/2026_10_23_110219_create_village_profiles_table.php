@@ -42,7 +42,7 @@ return new class extends Migration
             $table->string('name', 200);
             $table->string('photo_path')->nullable();
             $table->string('position', 100);
-            $table->integer('sort_order')->default(0);
+            $table->integer('sort_order')->default(1);
             $table->timestamps();
         });
 
