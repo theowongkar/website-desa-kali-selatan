@@ -4,7 +4,7 @@
 
 {{-- Sidebar --}}
 <aside
-    class="fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-gray-200 bg-white transition-transform duration-300 lg:translate-x-0"
+    class="fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-gray-200 bg-gray-100/60 transition-transform duration-300 lg:translate-x-0"
     :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" aria-label="Navigasi utama">
     {{-- Brand --}}
     <div class="flex h-16 shrink-0 items-center justify-between border-b border-gray-100 px-5">
@@ -59,8 +59,8 @@
                     ],
                     [
                         'label' => 'Banner',
-                        'route' => 'home',
-                        'active' => ['#*'],
+                        'route' => 'admin.village-banner.index',
+                        'active' => ['admin.village-banner.*'],
                     ],
                 ],
             ],
@@ -112,25 +112,25 @@
         ];
     @endphp
 
-    <nav class="flex-1 space-y-6 overflow-y-auto px-3 py-5">
+    <nav class="flex-1 space-y-3 overflow-y-auto px-3 py-5">
         @foreach ($menus as $group)
-            <div>
+            <div class="bg-white py-4 rounded-xl shadow-sm ring-1 ring-gray-200">
                 {{-- Judul Grup --}}
-                <p class="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                <p class="mb-2 px-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
                     {{ $group['title'] }}
                 </p>
 
                 {{-- Menu Navigasi --}}
-                <div class="space-y-1">
+                <div>
                     @foreach ($group['items'] as $menu)
                         @php
                             $active = Route::is(...$menu['active']);
                         @endphp
 
                         <a href="{{ route($menu['route']) }}" @click="sidebarOpen = false" @class([
-                            'group flex items-center gap-2 rounded-lg px-3 py-1 text-sm font-medium transition-colors duration-200',
+                            'group flex items-center gap-2 px-4 py-1.5 text-sm font-medium transition-colors duration-200',
                             'bg-primary/15 text-primary' => $active,
-                            'text-gray-900 hover:bg-gray-100' => !$active,
+                            'text-gray-900' => !$active,
                         ])
                             @if ($active) aria-current="page" @endif>
                             @if ($menu['label'] === 'Dashboard')

@@ -15,7 +15,7 @@
     @forelse ($villageOfficials as $official)
         <tr class="transition-colors hover:bg-gray-50">
             <td class="px-2 py-1 text-center">{{ $loop->iteration }}</td>
-            <td class="px-2 py-2">
+            <td class="px-2 py-1">
                 <div class="flex items-center gap-3">
                     <img src="{{ $official->photo_path
                         ? asset('storage/' . $official->photo_path)

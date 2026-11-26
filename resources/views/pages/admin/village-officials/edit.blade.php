@@ -1,4 +1,3 @@
-```blade
 <x-layouts.admin>
 
     {{-- Judul Halaman --}}
@@ -114,4 +113,3 @@
     </x-layouts.container>
 
 </x-layouts.admin>
-```

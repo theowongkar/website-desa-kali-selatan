@@ -19,7 +19,7 @@ class HomeController extends Controller
         $title = "Beranda";
 
         // Banner Desa
-        $villageBanners = VillageBanner::orderBy('created_at', 'ASC')->get();
+        $villageBanners = VillageBanner::latest()->take(7)->get();
 
         // Kepala Desa
         $villageHead = VillageOfficial::where('position', 'Kepala Desa')->first();

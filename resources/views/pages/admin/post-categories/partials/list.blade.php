@@ -44,7 +44,7 @@
                     </a>
 
                     <form action="{{ route('admin.post-category.destroy', $category) }}" method="POST"
-                        onsubmit="return confirm('Apakah kamu yakin ingin menghapus kategori ini?')">
+                        onsubmit="return confirm('Apakah kamu yakin ingin menghapus data ini?')">
                         @csrf
                         @method('DELETE')
 

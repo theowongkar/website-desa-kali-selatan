@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\PostCategoryController as AdminPostCategoryContro
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\VillageProfileController as AdminVillageProfileController;
 use App\Http\Controllers\Admin\VillageOfficialController as AdminVillageOfficialController;
+use App\Http\Controllers\Admin\VillageBannerController as AdminVillageBannerController;
 use Illuminate\Support\Facades\Route;
 
 // Beranda
@@ -78,4 +79,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/struktur-organisasi/{village_official}/ubah', [AdminVillageOfficialController::class, 'edit'])->name('admin.village-official.edit');
     Route::put('/admin/struktur-organisasi/{village_official}/ubah', [AdminVillageOfficialController::class, 'update'])->name('admin.village-official.update');
     Route::delete('/admin/struktur-organisasi/{village_official}/hapus', [AdminVillageOfficialController::class, 'destroy'])->name('admin.village-official.destroy');
+
+    // Banner Hero
+    Route::get('/admin/banner-hero', [AdminVillageBannerController::class, 'index'])->name('admin.village-banner.index');
+    Route::get('/admin/banner-hero/tambah', [AdminVillageBannerController::class, 'create'])->name('admin.village-banner.create');
+    Route::post('/admin/banner-hero/tambah', [AdminVillageBannerController::class, 'store'])->name('admin.village-banner.store');
+    Route::get('/admin/banner-hero/{village_banner}/ubah', [AdminVillageBannerController::class, 'edit'])->name('admin.village-banner.edit');
+    Route::put('/admin/banner-hero/{village_banner}/ubah', [AdminVillageBannerController::class, 'update'])->name('admin.village-banner.update');
+    Route::delete('/admin/banner-hero/{village_banner}/hapus', [AdminVillageBannerController::class, 'destroy'])->name('admin.village-banner.destroy');
 });
