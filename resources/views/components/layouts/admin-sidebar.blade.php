@@ -10,12 +10,14 @@
     <div class="flex h-16 shrink-0 items-center justify-between border-b border-gray-100 px-5">
         <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
             <div class="bg-primary/90 p-2 rounded-lg">
-                <img src="{{ asset('assets/images/minahasa-logo.png') }}" alt="Logo Desa Kali Selatan"
-                    class="size-6 object-contain">
+                <img src="{{ $villageProfile->logo_path
+                    ? asset('storage/' . $villageProfile->logo_path)
+                    : asset('assets/images/minahasa-logo.png') }}"
+                    alt="Logo Desa {{ $villageProfile->village }}" class="size-6 object-contain">
             </div>
             <div>
                 <p class="text-sm font-bold text-gray-900">Sitemandesa</p>
-                <p class="text-xs text-gray-500">Desa Kali Selatan</p>
+                <p class="text-xs text-gray-500">Desa {{ $villageProfile->village }}</p>
             </div>
         </a>
         <button type="button" @click="sidebarOpen = false"

@@ -32,14 +32,15 @@
 
         {{-- Form Edit Kategori Postingan --}}
         <x-ui.cards.card class="p-5">
-            <form action="{{ route('admin.post-category.update', $post_category) }}" method="POST">
+            <form action="{{ route('admin.post-category.update', $postCategory) }}" method="POST">
                 @csrf
                 @method('PUT')
 
                 <section class="space-y-5">
                     {{-- Header --}}
                     <div class="flex items-start gap-3">
-                        <div class="flex shrink-0 items-center justify-center rounded-lg bg-blue-100 p-2 text-blue-600">
+                        <div
+                            class="flex shrink-0 items-center justify-center rounded-lg bg-yellow-100 p-2 text-yellow-600">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                 stroke-width="1.5" stroke="currentColor" class="size-5">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -50,7 +51,7 @@
                         <div>
                             <x-ui.texts.article-title content="Edit Kategori Postingan" />
                             <x-ui.texts.description
-                                content="Perbarui informasi kategori postingan sesuai dengan kebutuhan." />
+                                content="Perbarui kategori untuk mengelompokkan postingan berdasarkan topik atau jenis informasi." />
                         </div>
                     </div>
 
@@ -58,11 +59,11 @@
                     <div class="grid grid-cols-1 gap-5">
                         {{-- Nama Kategori --}}
                         <x-ui.forms.input name="name" label="Nama Kategori" placeholder="Masukkan nama kategori..."
-                            :value="old('name', $post_category->name)" required />
+                            :value="old('name', $postCategory->name)" required />
 
                         {{-- Deskripsi --}}
                         <x-ui.forms.textarea name="description" label="Deskripsi Kategori"
-                            placeholder="Masukkan deskripsi kategori..." :value="old('description', $post_category->description)" />
+                            placeholder="Masukkan deskripsi kategori..." :value="old('description', $postCategory->description)" />
                     </div>
                 </section>
 

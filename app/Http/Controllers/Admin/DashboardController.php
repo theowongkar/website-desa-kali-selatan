@@ -31,10 +31,14 @@ class DashboardController extends Controller
         // Data Postingan
         $posts = $this->getPostData();
 
+        // Profil Desa
+        $villageProfile = VillageProfile::first();
+
         return view(
             'pages.admin.dashboard',
             array_merge(
                 ['title' => $title],
+                ['villageProfile' => $villageProfile],
                 $informations,
                 $users,
                 $residents,

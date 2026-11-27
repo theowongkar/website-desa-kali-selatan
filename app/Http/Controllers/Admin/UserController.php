@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -12,16 +11,32 @@ use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
-
     public function index(Request $request)
     {
         // Validasi Input
         $validated = $request->validate([
-            'search' => ['nullable', 'string', 'max:255'],
-            'role' => ['nullable', 'in:Super Admin,Admin,Operator'],
-            'status' => ['nullable', 'in:0,1'],
-            'start_date' => ['nullable', 'date_format:Y-m-d'],
-            'end_date' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:start_date'],
+            'search' => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+            'role' => [
+                'nullable',
+                'in:Super Admin,Admin,Operator',
+            ],
+            'status' => [
+                'nullable',
+                'in:0,1',
+            ],
+            'start_date' => [
+                'nullable',
+                'date_format:Y-m-d',
+            ],
+            'end_date' => [
+                'nullable',
+                'date_format:Y-m-d',
+                'after_or_equal:start_date',
+            ],
         ]);
 
         // Judul Halaman
@@ -29,14 +44,14 @@ class UserController extends Controller
 
         // Data Pengguna
         $users = User::query()
-            ->when(!empty($validated['search']), function ($query) use ($validated) {
+            ->when(! empty($validated['search']), function ($query) use ($validated) {
                 $search = trim($validated['search']);
                 $query->where(function ($query) use ($search) {
                     $query->where('name', 'like', "%{$search}%")
                         ->orWhere('email', 'like', "%{$search}%");
                 });
             })
-            ->when(!empty($validated['role']), function ($query) use ($validated) {
+            ->when(! empty($validated['role']), function ($query) use ($validated) {
                 $query->where('role', $validated['role']);
             })
             ->when(
@@ -45,10 +60,10 @@ class UserController extends Controller
                     $query->where('status', $validated['status']);
                 }
             )
-            ->when(!empty($validated['start_date']), function ($query) use ($validated) {
+            ->when(! empty($validated['start_date']), function ($query) use ($validated) {
                 $query->whereDate('created_at', '>=', $validated['start_date']);
             })
-            ->when(!empty($validated['end_date']), function ($query) use ($validated) {
+            ->when(! empty($validated['end_date']), function ($query) use ($validated) {
                 $query->whereDate('created_at', '<=', $validated['end_date']);
             })
             ->latest()
@@ -83,7 +98,7 @@ class UserController extends Controller
             'name' => [
                 'required',
                 'string',
-                'max:255'
+                'max:255',
             ],
             'email' => [
                 'required',
@@ -94,17 +109,17 @@ class UserController extends Controller
             ],
             'role' => [
                 'required',
-                'in:Super Admin,Admin,Operator'
+                'in:Super Admin,Admin,Operator',
             ],
             'status' => [
                 'required',
-                'boolean'
+                'boolean',
             ],
             'password' => [
                 'required',
                 'string',
                 'min:8',
-                'confirmed'
+                'confirmed',
             ],
         ]);
 
@@ -158,8 +173,8 @@ class UserController extends Controller
         ]);
 
         // Periksa Apakah Password Diubah
-        $passwordChanged = !empty($validated['password']);
-        if (!$passwordChanged) {
+        $passwordChanged = ! empty($validated['password']);
+        if (! $passwordChanged) {
             unset($validated['password']);
         }
 

@@ -64,9 +64,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/kategori-postingan', [AdminPostCategoryController::class, 'index'])->name('admin.post-category.index');
     Route::get('/admin/kategori-postingan/tambah', [AdminPostCategoryController::class, 'create'])->name('admin.post-category.create');
     Route::post('/admin/kategori-postingan/tambah', [AdminPostCategoryController::class, 'store'])->name('admin.post-category.store');
-    Route::get('/admin/kategori-postingan/{post_category}/ubah', [AdminPostCategoryController::class, 'edit'])->name('admin.post-category.edit');
-    Route::put('/admin/kategori-postingan/{post_category}/ubah', [AdminPostCategoryController::class, 'update'])->name('admin.post-category.update');
-    Route::delete('/admin/kategori-postingan/{post_category}/hapus', [AdminPostCategoryController::class, 'destroy'])->name('admin.post-category.destroy');
+    Route::get('/admin/kategori-postingan/{postCategory}/ubah', [AdminPostCategoryController::class, 'edit'])->name('admin.post-category.edit');
+    Route::put('/admin/kategori-postingan/{postCategory}/ubah', [AdminPostCategoryController::class, 'update'])->name('admin.post-category.update');
+    Route::delete('/admin/kategori-postingan/{postCategory}/hapus', [AdminPostCategoryController::class, 'destroy'])->name('admin.post-category.destroy');
 
     // Profil Desa
     Route::get('/admin/profil-desa/ubah', [AdminVillageProfileController::class, 'edit'])->name('admin.village-profile.edit');
@@ -76,15 +76,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/struktur-organisasi', [AdminVillageOfficialController::class, 'index'])->name('admin.village-official.index');
     Route::get('/admin/struktur-organisasi/tambah', [AdminVillageOfficialController::class, 'create'])->name('admin.village-official.create');
     Route::post('/admin/struktur-organisasi/tambah', [AdminVillageOfficialController::class, 'store'])->name('admin.village-official.store');
-    Route::get('/admin/struktur-organisasi/{village_official}/ubah', [AdminVillageOfficialController::class, 'edit'])->name('admin.village-official.edit');
-    Route::put('/admin/struktur-organisasi/{village_official}/ubah', [AdminVillageOfficialController::class, 'update'])->name('admin.village-official.update');
-    Route::delete('/admin/struktur-organisasi/{village_official}/hapus', [AdminVillageOfficialController::class, 'destroy'])->name('admin.village-official.destroy');
+    Route::get('/admin/struktur-organisasi/{villageOfficial}/ubah', [AdminVillageOfficialController::class, 'edit'])->name('admin.village-official.edit');
+    Route::put('/admin/struktur-organisasi/{villageOfficial}/ubah', [AdminVillageOfficialController::class, 'update'])->name('admin.village-official.update');
+    Route::delete('/admin/struktur-organisasi/{villageOfficial}/hapus', [AdminVillageOfficialController::class, 'destroy'])->name('admin.village-official.destroy');
 
     // Banner Hero
     Route::get('/admin/banner-hero', [AdminVillageBannerController::class, 'index'])->name('admin.village-banner.index');
     Route::get('/admin/banner-hero/tambah', [AdminVillageBannerController::class, 'create'])->name('admin.village-banner.create');
     Route::post('/admin/banner-hero/tambah', [AdminVillageBannerController::class, 'store'])->name('admin.village-banner.store');
-    Route::get('/admin/banner-hero/{village_banner}/ubah', [AdminVillageBannerController::class, 'edit'])->name('admin.village-banner.edit');
-    Route::put('/admin/banner-hero/{village_banner}/ubah', [AdminVillageBannerController::class, 'update'])->name('admin.village-banner.update');
-    Route::delete('/admin/banner-hero/{village_banner}/hapus', [AdminVillageBannerController::class, 'destroy'])->name('admin.village-banner.destroy');
+    Route::get('/admin/banner-hero/{villageBanner}/ubah', [AdminVillageBannerController::class, 'edit'])->name('admin.village-banner.edit');
+    Route::put('/admin/banner-hero/{villageBanner}/ubah', [AdminVillageBannerController::class, 'update'])->name('admin.village-banner.update');
+    Route::delete('/admin/banner-hero/{villageBanner}/hapus', [AdminVillageBannerController::class, 'destroy'])->name('admin.village-banner.destroy');
 });

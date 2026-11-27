@@ -152,7 +152,7 @@
                         Kembali ke Halaman Utama
                     </a>
                     <p class="mt-4 text-xs text-gray-400">
-                        &copy; {{ date('Y') }} Pemerintah Desa Kali Selatan.
+                        &copy; {{ date('Y') }} Pemerintah Desa {{ $villageProfile->village }}.
                         Hak Cipta Dilindungi.
                     </p>
                 </div>

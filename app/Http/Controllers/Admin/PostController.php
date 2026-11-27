@@ -31,7 +31,7 @@ class PostController extends Controller
         // Data Postingan
         $posts = Post::query()
             ->with(['author', 'category'])
-            ->when(!empty($validated['search']), function ($query) use ($validated) {
+            ->when(! empty($validated['search']), function ($query) use ($validated) {
                 $search = trim($validated['search']);
 
                 $query->where(function ($query) use ($search) {
@@ -42,7 +42,7 @@ class PostController extends Controller
                         });
                 });
             })
-            ->when(!empty($validated['post_category_id']), function ($query) use ($validated) {
+            ->when(! empty($validated['post_category_id']), function ($query) use ($validated) {
                 $query->where('post_category_id', $validated['post_category_id']);
             })
             ->when(
@@ -51,10 +51,10 @@ class PostController extends Controller
                     $query->where('status', $validated['status']);
                 }
             )
-            ->when(!empty($validated['start_date']), function ($query) use ($validated) {
+            ->when(! empty($validated['start_date']), function ($query) use ($validated) {
                 $query->whereDate('created_at', '>=', $validated['start_date']);
             })
-            ->when(!empty($validated['end_date']), function ($query) use ($validated) {
+            ->when(! empty($validated['end_date']), function ($query) use ($validated) {
                 $query->whereDate('created_at', '<=', $validated['end_date']);
             })
             ->latest()
@@ -244,12 +244,19 @@ class PostController extends Controller
 
     public function destroy(Post $post)
     {
-        // Hapus Thumbnail
-        Storage::disk('public')->delete($post->thumbnail_path);
+        // Inisialisasi Data
+        $disk = Storage::disk('public');
 
-        // Hapus Gambar Tambahan
+        // Hapus Thumbnail
+        if (filled($post->thumbnail_path)) {
+            $disk->delete($post->thumbnail_path);
+        }
+
+        // Hapus Gambar
         foreach ($post->images as $image) {
-            Storage::disk('public')->delete($image->image_path);
+            if (filled($image->image_path)) {
+                $disk->delete($image->image_path);
+            }
         }
 
         // Hapus Postingan

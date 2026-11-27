@@ -23,7 +23,7 @@
                 <div class="flex flex-col justify-center items-center space-y-2">
                     <x-ui.texts.title variant="inverse" content="Postingan" />
                     <x-ui.texts.paragraph class="text-red-50 text-center"
-                        content="Temukan informasi, berita, dan kegiatan terbaru Desa Kali Selatan." />
+                        content="Temukan informasi, berita, dan kegiatan terbaru Desa {{ $villageProfile->village }}." />
                     <form action="{{ route('post.index') }}" method="GET" x-data="ajaxFilter('post-results')" x-ref="searchForm"
                         @submit.prevent="fetchResults()" @input="search()" @change="search()"
                         class="mt-2 flex w-full max-w-xl items-center gap-2">

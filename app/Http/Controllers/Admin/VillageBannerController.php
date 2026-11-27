@@ -40,7 +40,7 @@ class VillageBannerController extends Controller
                 'max:200',
             ],
             'image' => [
-                'nullable',
+                'required',
                 'image',
                 'mimes:jpg,jpeg,png,webp',
                 'max:2048',
@@ -61,18 +61,15 @@ class VillageBannerController extends Controller
         return redirect()->route('admin.village-banner.index')->with('success', 'Banner hero berhasil ditambahkan.');
     }
 
-    public function edit(VillageBanner $village_banner)
+    public function edit(VillageBanner $villageBanner)
     {
         // Judul Halaman
         $title = 'Edit Banner Hero';
 
-        // Data Banner Hero
-        $villageBanner = $village_banner;
-
         return view('pages.admin.village-banners.edit', compact('title', 'villageBanner'));
     }
 
-    public function update(Request $request, VillageBanner $village_banner)
+    public function update(Request $request, VillageBanner $villageBanner)
     {
         // Validasi Input
         $validated = $request->validate([
@@ -92,8 +89,8 @@ class VillageBannerController extends Controller
         // Upload Gambar Banner Baru
         if ($request->hasFile('image')) {
             // Hapus Gambar Lama
-            if ($village_banner->image_path) {
-                Storage::disk('public')->delete($village_banner->image_path);
+            if ($villageBanner->image_path) {
+                Storage::disk('public')->delete($villageBanner->image_path);
             }
 
             // Simpan Gambar Baru
@@ -102,27 +99,23 @@ class VillageBannerController extends Controller
         }
 
         // Perbarui Banner Hero
-        $village_banner->update(
+        $villageBanner->update(
             collect($validated)->except('image')->toArray()
         );
 
-        return redirect()
-            ->route('admin.village-banner.index')
-            ->with('success', 'Banner hero berhasil diperbarui.');
+        return redirect()->route('admin.village-banner.index')->with('success', 'Banner hero berhasil diperbarui.');
     }
 
-    public function destroy(VillageBanner $village_banner)
+    public function destroy(VillageBanner $villageBanner)
     {
         // Hapus Gambar Banner
-        if ($village_banner->image_path) {
-            Storage::disk('public')->delete($village_banner->image_path);
+        if ($villageBanner->image_path) {
+            Storage::disk('public')->delete($villageBanner->image_path);
         }
 
         // Hapus Banner Hero
-        $village_banner->delete();
+        $villageBanner->delete();
 
-        return redirect()
-            ->route('admin.village-banner.index')
-            ->with('success', 'Banner hero berhasil dihapus.');
+        return redirect()->route('admin.village-banner.index')->with('success', 'Banner hero berhasil dihapus.');
     }
 }

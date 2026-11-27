@@ -2,15 +2,18 @@
     <div aria-label="Navigasi utama" class="container mx-auto py-2 px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between">
             {{-- Logo dan Identitas Desa --}}
-            <a href="{{ route('home') }}" class="flex items-center gap-2" aria-label="Beranda Desa Kali Selatan">
-                <img src="{{ asset('assets/images/minahasa-logo.png') }}" alt="Logo Desa Kali Selatan"
-                    class="size-10 object-contain">
+            <a href="{{ route('home') }}" class="flex items-center gap-2"
+                aria-label="Beranda Desa {{ $villageProfile->village }}">
+                <img src="{{ $villageProfile->logo_path
+                    ? asset('storage/' . $villageProfile->logo_path)
+                    : asset('assets/images/minahasa-logo.png') }}"
+                    alt="Logo Desa {{ $villageProfile->village }}" class="size-10 object-contain">
                 <div class="flex flex-col">
                     <span class="truncate text-sm font-bold tracking-tight leading-tight text-white sm:text-md">
-                        Desa Kali Selatan
+                        Desa {{ $villageProfile->village }}
                     </span>
                     <span class="text-xs text-gray-100">
-                        Kabupaten Minahasa
+                        Kabupaten {{ $villageProfile->regency }}
                     </span>
                 </div>
             </a>

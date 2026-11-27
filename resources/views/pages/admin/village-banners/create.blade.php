@@ -64,7 +64,7 @@
                         <div class="sm:col-span-2">
                             <x-ui.forms.file-input name="image" label="Gambar Banner"
                                 placeholder="Pilih gambar banner" hint="JPG, JPEG, PNG, WEBP (Maks. 2 MB)"
-                                accept=".jpg,.jpeg,.png,.webp" />
+                                accept=".jpg,.jpeg,.png,.webp" required />
                         </div>
                     </div>
                 </section>

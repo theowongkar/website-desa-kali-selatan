@@ -13,9 +13,20 @@ class PostCategoryController extends Controller
     {
         // Validasi Input
         $validated = $request->validate([
-            'search' => ['nullable', 'string', 'max:255'],
-            'start_date' => ['nullable', 'date_format:Y-m-d'],
-            'end_date' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:start_date'],
+            'search' => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+            'start_date' => [
+                'nullable',
+                'date_format:Y-m-d',
+            ],
+            'end_date' => [
+                'nullable',
+                'date_format:Y-m-d',
+                'after_or_equal:start_date',
+            ],
         ]);
 
         // Judul Halaman
@@ -24,7 +35,7 @@ class PostCategoryController extends Controller
         // Data Kategori Postingan
         $categories = PostCategory::query()
             ->withCount('posts')
-            ->when(!empty($validated['search']), function ($query) use ($validated) {
+            ->when(! empty($validated['search']), function ($query) use ($validated) {
                 $search = trim($validated['search']);
 
                 $query->where(function ($query) use ($search) {
@@ -33,10 +44,10 @@ class PostCategoryController extends Controller
                         ->orWhere('description', 'like', "%{$search}%");
                 });
             })
-            ->when(!empty($validated['start_date']), function ($query) use ($validated) {
+            ->when(! empty($validated['start_date']), function ($query) use ($validated) {
                 $query->whereDate('created_at', '>=', $validated['start_date']);
             })
-            ->when(!empty($validated['end_date']), function ($query) use ($validated) {
+            ->when(! empty($validated['end_date']), function ($query) use ($validated) {
                 $query->whereDate('created_at', '<=', $validated['end_date']);
             })
             ->orderBy('name')
@@ -86,15 +97,15 @@ class PostCategoryController extends Controller
         return redirect()->route('admin.post-category.index')->with('success', 'Kategori postingan berhasil ditambahkan.');
     }
 
-    public function edit(PostCategory $post_category)
+    public function edit(PostCategory $postCategory)
     {
         // Judul Halaman
         $title = 'Edit Kategori Postingan';
 
-        return view('pages.admin.post-categories.edit', compact('title', 'post_category'));
+        return view('pages.admin.post-categories.edit', compact('title', 'postCategory'));
     }
 
-    public function update(Request $request, PostCategory $post_category)
+    public function update(Request $request, PostCategory $postCategory)
     {
         // Validasi Input
         $validated = $request->validate([
@@ -102,7 +113,7 @@ class PostCategoryController extends Controller
                 'required',
                 'string',
                 'max:150',
-                Rule::unique('post_categories', 'name')->ignore($post_category->id),
+                Rule::unique('post_categories', 'name')->ignore($postCategory->id),
             ],
             'description' => [
                 'nullable',
@@ -111,20 +122,20 @@ class PostCategoryController extends Controller
         ]);
 
         // Update Kategori Postingan
-        $post_category->update($validated);
+        $postCategory->update($validated);
 
         return redirect()->route('admin.post-category.index')->with('success', 'Kategori postingan berhasil diperbarui.');
     }
 
-    public function destroy(PostCategory $post_category)
+    public function destroy(PostCategory $postCategory)
     {
         // Cek Postingan
-        if ($post_category->posts()->exists()) {
-            return back()->with('error', 'Pengguna tidak dapat dihapus karena masih memiliki postingan.');
+        if ($postCategory->posts()->exists()) {
+            return back()->with('error', 'Kategori tidak dapat dihapus karena masih memiliki postingan.');
         }
 
         // Hapus Kategori Postingan
-        $post_category->delete();
+        $postCategory->delete();
 
         return redirect()->route('admin.post-category.index')->with('success', 'Kategori postingan berhasil dihapus.');
     }

@@ -50,10 +50,13 @@
                         </div>
                     </div>
 
-                    {{-- Sejarah Desa --}}
+                    {{-- Deskripsi dan Sejarah Desa --}}
                     <div class="md:col-span-2">
                         <div
                             class="h-full max-h-96 overflow-y-auto rounded-xl border-l-4 border-primary bg-primary/4 p-5">
+                            <x-ui.texts.article-title content="Deksripsi:" />
+                            <x-ui.texts.paragraph content="{!! $villageProfile->description !!}" />
+                            <x-ui.texts.article-title class="mt-8" content="Sejarah:" />
                             <x-ui.texts.paragraph content="{!! $villageProfile->history !!}" />
                         </div>
                     </div>

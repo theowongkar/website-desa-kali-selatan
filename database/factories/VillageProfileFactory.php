@@ -21,7 +21,7 @@ class VillageProfileFactory extends Factory
             'code' => '71.02.13.2016',
             'village' => 'Kali Selatan',
             'district' => 'Pineleng',
-            'regency' => 'Kabupaten Minahasa',
+            'regency' => 'Minahasa',
             'province' => 'Sulawesi Utara',
             'address' => "Jl. Kali Selatan",
             'postal_code' => "95662",

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Models\PostCategory;
+use App\Models\VillageProfile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
@@ -48,7 +49,10 @@ class PostController extends Controller
             ]);
         }
 
-        return view('pages.public.posts.index', compact('title', 'posts', 'categories'));
+        // Profil Desa
+        $villageProfile = VillageProfile::first();
+
+        return view('pages.public.posts.index', compact('title', 'posts', 'categories', 'villageProfile'));
     }
 
     public function show(string $slug)

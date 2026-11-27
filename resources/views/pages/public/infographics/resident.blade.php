@@ -17,7 +17,7 @@
                     <x-ui.texts.eyebrow content="Ringkasan Data" />
                     <x-ui.texts.subtitle content="Statistik Kependudukan" />
                     <x-ui.texts.paragraph
-                        content="Gambaran umum jumlah penduduk dan kepala keluarga di Desa Kali Selatan." />
+                        content="Gambaran umum jumlah penduduk dan kepala keluarga di Desa {{ $villageProfile->village }}." />
                 </div>
 
                 {{-- Statistik Ringkasan --}}

@@ -17,7 +17,7 @@
                 {{ $title }}
             </h1>
             <p class="hidden text-xs text-gray-600 sm:block">
-                Sistem Informasi Desa Kali Selatan
+                Sistem Informasi Desa {{ $villageProfile->village }}
             </p>
         </div>
     </div>

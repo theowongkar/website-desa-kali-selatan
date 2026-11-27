@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public\Infographic;
 use App\Http\Controllers\Controller;
 use App\Models\FamilyCard;
 use App\Models\Resident;
+use App\Models\VillageProfile;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -144,6 +145,9 @@ class ResidentController extends Controller
             ],
         ];
 
+        // Profil Desa
+        $villageProfile = VillageProfile::first();
+
         return view(
             'pages.public.infographics.resident',
             compact(
@@ -152,7 +156,8 @@ class ResidentController extends Controller
                 'totalMaleResidents',
                 'totalFemaleResidents',
                 'totalHeadOfFamily',
-                'charts'
+                'charts',
+                'villageProfile',
             )
         );
     }
