@@ -3,7 +3,7 @@
         {{-- Copyright --}}
         <div class="flex flex-wrap items-center gap-2 text-xs text-gray-500">
             <span class="font-medium text-gray-700">
-                &copy; {{ date('Y') }} Desa Kali Selatan
+                &copy; {{ date('Y') }} Desa {{ $villageProfile->village }}
             </span>
             <span class="hidden text-gray-300 sm:inline">|</span>
             <span>Seluruh hak cipta dilindungi.</span>

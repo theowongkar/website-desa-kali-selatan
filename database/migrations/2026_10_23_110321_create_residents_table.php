@@ -17,6 +17,7 @@ return new class extends Migration
             $table->text('address');
             $table->string('rt', 3);
             $table->string('rw', 3);
+            $table->string('hamlet', 100);
             $table->string('village', 100);
             $table->string('district', 100);
             $table->string('regency', 100);

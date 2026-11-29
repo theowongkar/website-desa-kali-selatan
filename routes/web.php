@@ -7,11 +7,12 @@ use App\Http\Controllers\Public\PostController as PublicPostController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
-use App\Http\Controllers\Admin\PostCategoryController as AdminPostCategoryController;
-use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\VillageProfileController as AdminVillageProfileController;
 use App\Http\Controllers\Admin\VillageOfficialController as AdminVillageOfficialController;
 use App\Http\Controllers\Admin\VillageBannerController as AdminVillageBannerController;
+use App\Http\Controllers\Admin\FamilyCardController as AdminFamilyCardController;
+use App\Http\Controllers\Admin\PostController as AdminPostController;
+use App\Http\Controllers\Admin\PostCategoryController as AdminPostCategoryController;
 use Illuminate\Support\Facades\Route;
 
 // Beranda
@@ -52,22 +53,6 @@ Route::middleware('auth')->group(function () {
     Route::put('/admin/pengguna/{user}/ubah', [AdminUserController::class, 'update'])->name('admin.user.update');
     Route::delete('/admin/pengguna/{user}/hapus', [AdminUserController::class, 'destroy'])->name('admin.user.destroy');
 
-    // Postingan
-    Route::get('/admin/postingan', [AdminPostController::class, 'index'])->name('admin.post.index');
-    Route::get('/admin/postingan/tambah', [AdminPostController::class, 'create'])->name('admin.post.create');
-    Route::post('/admin/postingan/tambah', [AdminPostController::class, 'store'])->name('admin.post.store');
-    Route::get('/admin/postingan/{post}/ubah', [AdminPostController::class, 'edit'])->name('admin.post.edit');
-    Route::put('/admin/postingan/{post}/ubah', [AdminPostController::class, 'update'])->name('admin.post.update');
-    Route::delete('/admin/postingan/{post}/hapus', [AdminPostController::class, 'destroy'])->name('admin.post.destroy');
-
-    // Kategori Postingan
-    Route::get('/admin/kategori-postingan', [AdminPostCategoryController::class, 'index'])->name('admin.post-category.index');
-    Route::get('/admin/kategori-postingan/tambah', [AdminPostCategoryController::class, 'create'])->name('admin.post-category.create');
-    Route::post('/admin/kategori-postingan/tambah', [AdminPostCategoryController::class, 'store'])->name('admin.post-category.store');
-    Route::get('/admin/kategori-postingan/{postCategory}/ubah', [AdminPostCategoryController::class, 'edit'])->name('admin.post-category.edit');
-    Route::put('/admin/kategori-postingan/{postCategory}/ubah', [AdminPostCategoryController::class, 'update'])->name('admin.post-category.update');
-    Route::delete('/admin/kategori-postingan/{postCategory}/hapus', [AdminPostCategoryController::class, 'destroy'])->name('admin.post-category.destroy');
-
     // Profil Desa
     Route::get('/admin/profil-desa/ubah', [AdminVillageProfileController::class, 'edit'])->name('admin.village-profile.edit');
     Route::put('/admin/profil-desa/ubah', [AdminVillageProfileController::class, 'update'])->name('admin.village-profile.update');
@@ -87,4 +72,28 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/banner-hero/{villageBanner}/ubah', [AdminVillageBannerController::class, 'edit'])->name('admin.village-banner.edit');
     Route::put('/admin/banner-hero/{villageBanner}/ubah', [AdminVillageBannerController::class, 'update'])->name('admin.village-banner.update');
     Route::delete('/admin/banner-hero/{villageBanner}/hapus', [AdminVillageBannerController::class, 'destroy'])->name('admin.village-banner.destroy');
+
+    // Kartu Keluarga
+    Route::get('/admin/kartu-keluarga', [AdminFamilyCardController::class, 'index'])->name('admin.family-card.index');
+    Route::get('/admin/kartu-keluarga/tambah', [AdminFamilyCardController::class, 'create'])->name('admin.family-card.create');
+    Route::post('/admin/kartu-keluarga/tambah', [AdminFamilyCardController::class, 'store'])->name('admin.family-card.store');
+    Route::get('/admin/kartu-keluarga/{familyCard}/ubah', [AdminFamilyCardController::class, 'edit'])->name('admin.family-card.edit');
+    Route::put('/admin/kartu-keluarga/{familyCard}/ubah', [AdminFamilyCardController::class, 'update'])->name('admin.family-card.update');
+    Route::delete('/admin/kartu-keluarga/{familyCard}/hapus', [AdminFamilyCardController::class, 'destroy'])->name('admin.family-card.destroy');
+
+    // Postingan
+    Route::get('/admin/postingan', [AdminPostController::class, 'index'])->name('admin.post.index');
+    Route::get('/admin/postingan/tambah', [AdminPostController::class, 'create'])->name('admin.post.create');
+    Route::post('/admin/postingan/tambah', [AdminPostController::class, 'store'])->name('admin.post.store');
+    Route::get('/admin/postingan/{post}/ubah', [AdminPostController::class, 'edit'])->name('admin.post.edit');
+    Route::put('/admin/postingan/{post}/ubah', [AdminPostController::class, 'update'])->name('admin.post.update');
+    Route::delete('/admin/postingan/{post}/hapus', [AdminPostController::class, 'destroy'])->name('admin.post.destroy');
+
+    // Kategori Postingan
+    Route::get('/admin/kategori-postingan', [AdminPostCategoryController::class, 'index'])->name('admin.post-category.index');
+    Route::get('/admin/kategori-postingan/tambah', [AdminPostCategoryController::class, 'create'])->name('admin.post-category.create');
+    Route::post('/admin/kategori-postingan/tambah', [AdminPostCategoryController::class, 'store'])->name('admin.post-category.store');
+    Route::get('/admin/kategori-postingan/{postCategory}/ubah', [AdminPostCategoryController::class, 'edit'])->name('admin.post-category.edit');
+    Route::put('/admin/kategori-postingan/{postCategory}/ubah', [AdminPostCategoryController::class, 'update'])->name('admin.post-category.update');
+    Route::delete('/admin/kategori-postingan/{postCategory}/hapus', [AdminPostCategoryController::class, 'destroy'])->name('admin.post-category.destroy');
 });

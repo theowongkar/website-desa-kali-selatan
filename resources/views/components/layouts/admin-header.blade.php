@@ -1,7 +1,7 @@
 @props(['title' => 'Dashboard'])
 
 <header
-    class="sticky top-0 z-50 flex h-16 items-center justify-between px-5 border-b border-gray-200 bg-white/90 backdrop-blur">
+    class="sticky top-0 z-50 flex h-16 items-center justify-between px-3 border-b border-gray-200 bg-white/90 backdrop-blur">
     {{-- Header Kiri --}}
     <div class="flex min-w-0 items-center gap-2">
         <button type="button" @click="sidebarOpen = true"

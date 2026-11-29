@@ -71,8 +71,8 @@
                 'items' => [
                     [
                         'label' => 'Kartu Keluarga',
-                        'route' => 'home',
-                        'active' => ['#'],
+                        'route' => 'admin.family-card.index',
+                        'active' => ['admin.family-card.*'],
                     ],
                     [
                         'label' => 'Penduduk',
@@ -177,8 +177,8 @@
     </nav>
 
     {{-- Sidebar Footer --}}
-    <div class="shrink-0 border-t border-gray-100 p-4">
-        <div class="rounded-xl bg-gray-50 p-3">
+    <div class="shrink-0 border-t border-gray-200 p-4">
+        <div class="p-3 bg-white rounded-sm shadow-sm ring-1 ring-gray-200">
             <p class="text-xs font-semibold text-gray-800">Sitemandesa</p>
             <p class="mt-1 text-xs text-gray-600">Sistem Informasi Desa</p>
         </div>

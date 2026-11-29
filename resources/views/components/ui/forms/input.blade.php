@@ -2,6 +2,7 @@
     'name',
     'label' => null,
     'type' => 'text',
+    'inputmode' => null,
     'placeholder' => '',
     'value' => null,
     'required' => false,
@@ -25,8 +26,10 @@
     @endif
 
     {{-- Input --}}
-    <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" value="{{ old($name, $value) }}"
-        placeholder="{{ $placeholder }}" @required($required) @disabled($disabled)
+    <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" inputmode="{{ $inputmode }}"
+        value="{{ old($name, $value) }}" placeholder="{{ $placeholder }}" @required($required) @disabled($disabled)
+        @if ($inputmode === 'numeric') pattern="[0-9]*"
+        oninput="this.value = this.value.replace(/[^0-9]/g, '')" @endif
         {{ $attributes->class([
             'w-full rounded-lg border px-3 py-2.5 text-sm outline-none transition',
             'border-red-500 focus:border-black' => $hasError,

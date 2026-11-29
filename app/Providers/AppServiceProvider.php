@@ -32,6 +32,7 @@ class AppServiceProvider extends ServiceProvider
         View::composer([
             'components.layouts.admin-sidebar',
             'components.layouts.admin-header',
+            'components.layouts.admin-footer',
         ], AdminLayoutComposer::class);
     }
 }

@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
     'address',
     'rt',
     'rw',
+    'hamlet',
     'village',
     'district',
     'regency',
