@@ -286,15 +286,21 @@ class FamilyCardController extends Controller
 
     public function destroy(FamilyCard $familyCard)
     {
-        // Inisialisasi Data
         $disk = Storage::disk('public');
 
-        // Hapus File Kartu Keluarga
+        // Hapus file KK
         if (filled($familyCard->kk_path)) {
             $disk->delete($familyCard->kk_path);
         }
 
-        // Hapus Kartu Keluarga
+        // Hapus file KTP seluruh anggota KK
+        foreach ($familyCard->residents as $resident) {
+            if (filled($resident->ktp_path)) {
+                $disk->delete($resident->ktp_path);
+            }
+        }
+
+        // Hapus data KK dan penduduk terkait
         $familyCard->delete();
 
         return redirect()->route('admin.family-card.index')->with('success', 'Kartu keluarga berhasil dihapus.');

@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\VillageProfileController as AdminVillageProfileCo
 use App\Http\Controllers\Admin\VillageOfficialController as AdminVillageOfficialController;
 use App\Http\Controllers\Admin\VillageBannerController as AdminVillageBannerController;
 use App\Http\Controllers\Admin\FamilyCardController as AdminFamilyCardController;
+use App\Http\Controllers\Admin\ResidentController as AdminResidentController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\PostCategoryController as AdminPostCategoryController;
 use Illuminate\Support\Facades\Route;
@@ -80,6 +81,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/kartu-keluarga/{familyCard}/ubah', [AdminFamilyCardController::class, 'edit'])->name('admin.family-card.edit');
     Route::put('/admin/kartu-keluarga/{familyCard}/ubah', [AdminFamilyCardController::class, 'update'])->name('admin.family-card.update');
     Route::delete('/admin/kartu-keluarga/{familyCard}/hapus', [AdminFamilyCardController::class, 'destroy'])->name('admin.family-card.destroy');
+
+    // Penduduk
+    Route::get('/admin/penduduk', [AdminResidentController::class, 'index'])->name('admin.resident.index');
+    Route::get('/admin/penduduk/tambah', [AdminResidentController::class, 'create'])->name('admin.resident.create');
+    Route::post('/admin/penduduk/tambah', [AdminResidentController::class, 'store'])->name('admin.resident.store');
+    Route::get('/admin/penduduk/{resident}/ubah', [AdminResidentController::class, 'edit'])->name('admin.resident.edit');
+    Route::put('/admin/penduduk/{resident}/ubah', [AdminResidentController::class, 'update'])->name('admin.resident.update');
+    Route::delete('/admin/penduduk/{resident}/hapus', [AdminResidentController::class, 'destroy'])->name('admin.resident.destroy');
 
     // Postingan
     Route::get('/admin/postingan', [AdminPostController::class, 'index'])->name('admin.post.index');

@@ -128,6 +128,7 @@
                                     </p>
 
                                     <a href="{{ asset('storage/' . $familyCard->kk_path) }}" target="_blank"
+                                        rel="noopener noreferrer"
                                         class="text-sm font-medium text-blue-600 hover:text-blue-800">
                                         Lihat File Kartu Keluarga
                                     </a>

@@ -76,8 +76,8 @@
                     ],
                     [
                         'label' => 'Penduduk',
-                        'route' => 'home',
-                        'active' => ['#'],
+                        'route' => 'admin.resident.index',
+                        'active' => ['admin.resident.*'],
                     ],
                 ],
             ],
