@@ -1,19 +1,19 @@
 <?php
 
-use App\Http\Controllers\Public\HomeController as PublicHomeController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\FamilyCardController as AdminFamilyCardController;
+use App\Http\Controllers\Admin\PostCategoryController as AdminPostCategoryController;
+use App\Http\Controllers\Admin\PostController as AdminPostController;
+use App\Http\Controllers\Admin\ResidentController as AdminResidentController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\VillageBannerController as AdminVillageBannerController;
+use App\Http\Controllers\Admin\VillageOfficialController as AdminVillageOfficialController;
+use App\Http\Controllers\Admin\VillageProfileController as AdminVillageProfileController;
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Profile\ProfileController;
+use App\Http\Controllers\Public\HomeController as PublicHomeController;
 use App\Http\Controllers\Public\Infographic\ResidentController as PublicResidentController;
 use App\Http\Controllers\Public\PostController as PublicPostController;
-use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Admin\UserController as AdminUserController;
-use App\Http\Controllers\Admin\VillageProfileController as AdminVillageProfileController;
-use App\Http\Controllers\Admin\VillageOfficialController as AdminVillageOfficialController;
-use App\Http\Controllers\Admin\VillageBannerController as AdminVillageBannerController;
-use App\Http\Controllers\Admin\FamilyCardController as AdminFamilyCardController;
-use App\Http\Controllers\Admin\ResidentController as AdminResidentController;
-use App\Http\Controllers\Admin\PostController as AdminPostController;
-use App\Http\Controllers\Admin\PostCategoryController as AdminPostCategoryController;
 use Illuminate\Support\Facades\Route;
 
 // Beranda
@@ -35,7 +35,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'authenticate'])->middleware(['throttle:5,5'])->name('authenticate');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'active_user'])->group(function () {
     // Logout
     Route::post('/logout', [LoginController::class, 'logout'])->middleware('throttle:5,5')->name('logout');
 
