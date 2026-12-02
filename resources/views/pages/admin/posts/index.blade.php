@@ -93,10 +93,12 @@
                 </form>
 
                 {{-- Tambah Postingan --}}
-                <a href="{{ route('admin.post.create') }}"
-                    class="inline-flex items-center justify-center gap-2 rounded-lg border border-green-600 bg-green-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-green-700">
-                    Tambah
-                </a>
+                @can('create', \App\Models\Post::class)
+                    <a href="{{ route('admin.post.create') }}"
+                        class="inline-flex items-center justify-center gap-2 rounded-lg border border-green-600 bg-green-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-green-700">
+                        Tambah
+                    </a>
+                @endcan
             </header>
 
             {{-- Table & Pagination --}}

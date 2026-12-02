@@ -7,12 +7,15 @@ use App\Models\Post;
 use App\Models\PostCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
     public function index(Request $request)
     {
+        Gate::authorize('viewAny', Post::class);
+
         // Validasi Input
         $validated = $request->validate([
             'search' => ['nullable', 'string', 'max:255'],
@@ -76,6 +79,8 @@ class PostController extends Controller
 
     public function create()
     {
+        Gate::authorize('create', Post::class);
+
         // Judul Halaman
         $title = 'Tambah Postingan';
 
@@ -87,6 +92,8 @@ class PostController extends Controller
 
     public function store(Request $request)
     {
+        Gate::authorize('create', Post::class);
+
         // Validasi Input
         $validated = $request->validate([
             'post_category_id' => [
@@ -153,6 +160,8 @@ class PostController extends Controller
 
     public function edit(Post $post)
     {
+        Gate::authorize('update', $post);
+
         // Judul Halaman
         $title = 'Edit Postingan';
 
@@ -167,6 +176,8 @@ class PostController extends Controller
 
     public function update(Request $request, Post $post)
     {
+        Gate::authorize('update', $post);
+
         // Validasi Input
         $validated = $request->validate([
             'post_category_id' => [
@@ -244,6 +255,8 @@ class PostController extends Controller
 
     public function destroy(Post $post)
     {
+        Gate::authorize('delete', $post);
+
         // Inisialisasi Data
         $disk = Storage::disk('public');
 

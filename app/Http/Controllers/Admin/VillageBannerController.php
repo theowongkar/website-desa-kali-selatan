@@ -5,12 +5,15 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\VillageBanner;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
 class VillageBannerController extends Controller
 {
     public function index()
     {
+        Gate::authorize('viewAny', VillageBanner::class);
+
         // Judul Halaman
         $title = 'Daftar Banner Hero';
 
@@ -24,6 +27,8 @@ class VillageBannerController extends Controller
 
     public function create()
     {
+        Gate::authorize('create', VillageBanner::class);
+
         // Judul Halaman
         $title = 'Tambah Banner Hero';
 
@@ -32,6 +37,8 @@ class VillageBannerController extends Controller
 
     public function store(Request $request)
     {
+        Gate::authorize('create', VillageBanner::class);
+
         // Validasi Input
         $validated = $request->validate([
             'title' => [
@@ -63,6 +70,8 @@ class VillageBannerController extends Controller
 
     public function edit(VillageBanner $villageBanner)
     {
+        Gate::authorize('update', $villageBanner);
+
         // Judul Halaman
         $title = 'Edit Banner Hero';
 
@@ -71,6 +80,8 @@ class VillageBannerController extends Controller
 
     public function update(Request $request, VillageBanner $villageBanner)
     {
+        Gate::authorize('update', $villageBanner);
+
         // Validasi Input
         $validated = $request->validate([
             'title' => [
@@ -108,6 +119,8 @@ class VillageBannerController extends Controller
 
     public function destroy(VillageBanner $villageBanner)
     {
+        Gate::authorize('delete', $villageBanner);
+
         // Hapus Gambar Banner
         if ($villageBanner->image_path) {
             Storage::disk('public')->delete($villageBanner->image_path);

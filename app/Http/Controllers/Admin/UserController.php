@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 
@@ -13,6 +14,8 @@ class UserController extends Controller
 {
     public function index(Request $request)
     {
+        Gate::authorize('viewAny', User::class);
+
         // Validasi Input
         $validated = $request->validate([
             'search' => [
@@ -85,6 +88,8 @@ class UserController extends Controller
 
     public function create()
     {
+        Gate::authorize('create', User::class);
+
         // Judul Halaman
         $title = 'Tambah Data Pengguna';
 
@@ -93,6 +98,8 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
+        Gate::authorize('create', User::class);
+
         // Validasi Input
         $validated = $request->validate([
             'name' => [
@@ -134,6 +141,8 @@ class UserController extends Controller
 
     public function edit(User $user)
     {
+        Gate::authorize('update', $user);
+
         // Judul Halaman
         $title = 'Edit Data Pengguna';
 
@@ -142,6 +151,8 @@ class UserController extends Controller
 
     public function update(Request $request, User $user)
     {
+        Gate::authorize('update', $user);
+
         // Validasi Input
         $validated = $request->validate([
             'name' => [
@@ -191,6 +202,8 @@ class UserController extends Controller
 
     public function destroy(User $user)
     {
+        Gate::authorize('delete', $user);
+
         // Cek Postingan
         if ($user->posts()->exists()) {
             return back()->with('error', 'Pengguna tidak dapat dihapus karena masih memiliki postingan.');

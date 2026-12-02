@@ -5,12 +5,15 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\VillageOfficial;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
 class VillageOfficialController extends Controller
 {
     public function index()
     {
+        Gate::authorize('viewAny', VillageOfficial::class);
+
         // Judul Halaman
         $title = 'Data Perangkat Desa';
 
@@ -24,6 +27,8 @@ class VillageOfficialController extends Controller
 
     public function create()
     {
+        Gate::authorize('create', VillageOfficial::class);
+
         // Judul Halaman
         $title = 'Tambah Perangkat Desa';
 
@@ -32,6 +37,8 @@ class VillageOfficialController extends Controller
 
     public function store(Request $request)
     {
+        Gate::authorize('create', VillageOfficial::class);
+
         // Validasi Input
         $validated = $request->validate([
             'name' => [
@@ -70,6 +77,8 @@ class VillageOfficialController extends Controller
 
     public function edit(VillageOfficial $villageOfficial)
     {
+        Gate::authorize('update', $villageOfficial);
+
         // Judul Halaman
         $title = 'Edit Perangkat Desa';
 
@@ -78,6 +87,8 @@ class VillageOfficialController extends Controller
 
     public function update(Request $request, VillageOfficial $villageOfficial)
     {
+        Gate::authorize('update', $villageOfficial);
+
         // Validasi Input
         $validated = $request->validate([
             'name' => [
@@ -123,6 +134,8 @@ class VillageOfficialController extends Controller
 
     public function destroy(VillageOfficial $villageOfficial)
     {
+        Gate::authorize('delete', $villageOfficial);
+
         // Hapus Foto
         if ($villageOfficial->photo_path) {
             Storage::disk('public')->delete($villageOfficial->photo_path);

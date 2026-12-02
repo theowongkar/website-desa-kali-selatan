@@ -37,7 +37,7 @@
             <x-layouts.admin-header title="{{ $title }}" />
 
             {{-- Konten --}}
-            <main id="main-content" class="relative flex-1 bg-gray-100/60">
+            <main id="main-content" class="relative flex-1 bg-gray-50">
                 {{ $slot }}
             </main>
 

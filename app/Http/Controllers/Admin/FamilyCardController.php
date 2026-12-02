@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\FamilyCard;
 use App\Models\Resident;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
@@ -13,6 +14,8 @@ class FamilyCardController extends Controller
 {
     public function index(Request $request)
     {
+        Gate::authorize('viewAny', FamilyCard::class);
+
         // Validasi Input
         $validated = $request->validate([
             'search' => ['nullable', 'string', 'max:255'],
@@ -91,6 +94,8 @@ class FamilyCardController extends Controller
 
     public function create()
     {
+        Gate::authorize('create', FamilyCard::class);
+
         // Judul Halaman
         $title = 'Tambah Kartu Keluarga';
 
@@ -102,6 +107,8 @@ class FamilyCardController extends Controller
 
     public function store(Request $request)
     {
+        Gate::authorize('create', FamilyCard::class);
+
         // Validasi Input
         $validated = $request->validate([
             'no_kk' => [
@@ -185,6 +192,8 @@ class FamilyCardController extends Controller
 
     public function edit(FamilyCard $familyCard)
     {
+        Gate::authorize('update', $familyCard);
+
         // Judul Halaman
         $title = 'Edit Kartu Keluarga';
 
@@ -196,6 +205,8 @@ class FamilyCardController extends Controller
 
     public function update(Request $request, FamilyCard $familyCard)
     {
+        Gate::authorize('update', $familyCard);
+
         // Validasi Input
         $validated = $request->validate([
             'no_kk' => [
@@ -286,6 +297,8 @@ class FamilyCardController extends Controller
 
     public function destroy(FamilyCard $familyCard)
     {
+        Gate::authorize('delete', $familyCard);
+
         $disk = Storage::disk('public');
 
         // Hapus file KK

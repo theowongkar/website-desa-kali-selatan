@@ -5,12 +5,15 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\PostCategory;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 class PostCategoryController extends Controller
 {
     public function index(Request $request)
     {
+        Gate::authorize('viewAny', PostCategory::class);
+
         // Validasi Input
         $validated = $request->validate([
             'search' => [
@@ -69,6 +72,8 @@ class PostCategoryController extends Controller
 
     public function create()
     {
+        Gate::authorize('create', PostCategory::class);
+
         // Judul Halaman
         $title = 'Tambah Kategori Postingan';
 
@@ -77,6 +82,8 @@ class PostCategoryController extends Controller
 
     public function store(Request $request)
     {
+        Gate::authorize('create', PostCategory::class);
+
         // Validasi Input
         $validated = $request->validate([
             'name' => [
@@ -99,6 +106,8 @@ class PostCategoryController extends Controller
 
     public function edit(PostCategory $postCategory)
     {
+        Gate::authorize('update', $postCategory);
+
         // Judul Halaman
         $title = 'Edit Kategori Postingan';
 
@@ -107,6 +116,8 @@ class PostCategoryController extends Controller
 
     public function update(Request $request, PostCategory $postCategory)
     {
+        Gate::authorize('update', $postCategory);
+
         // Validasi Input
         $validated = $request->validate([
             'name' => [
@@ -129,6 +140,8 @@ class PostCategoryController extends Controller
 
     public function destroy(PostCategory $postCategory)
     {
+        Gate::authorize('delete', $postCategory);
+
         // Cek Postingan
         if ($postCategory->posts()->exists()) {
             return back()->with('error', 'Kategori tidak dapat dihapus karena masih memiliki postingan.');

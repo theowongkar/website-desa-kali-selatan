@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\FamilyCard;
 use App\Models\Resident;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
@@ -13,6 +14,8 @@ class ResidentController extends Controller
 {
     public function index(Request $request)
     {
+        Gate::authorize('viewAny', Resident::class);
+
         // Validasi Input
         $validated = $request->validate([
             'search' => ['nullable', 'string', 'max:255'],
@@ -101,6 +104,8 @@ class ResidentController extends Controller
 
     public function create()
     {
+        Gate::authorize('create', Resident::class);
+
         // Judul Halaman
         $title = 'Tambah Penduduk';
 
@@ -117,6 +122,8 @@ class ResidentController extends Controller
 
     public function store(Request $request)
     {
+        Gate::authorize('create', Resident::class);
+
         // Validasi Input
         $validated = $request->validate([
             'nik' => [
@@ -197,6 +204,8 @@ class ResidentController extends Controller
 
     public function edit(Resident $resident)
     {
+        Gate::authorize('update', $resident);
+
         // Judul Halaman
         $title = 'Edit Data Penduduk';
 
@@ -208,6 +217,8 @@ class ResidentController extends Controller
 
     public function update(Request $request, Resident $resident)
     {
+        Gate::authorize('update', $resident);
+
         // Validasi Input
         $validated = $request->validate([
             'nik' => [
@@ -293,6 +304,8 @@ class ResidentController extends Controller
 
     public function destroy(Resident $resident)
     {
+        Gate::authorize('delete', $resident);
+
         $disk = Storage::disk('public');
 
         // Hapus file KTP

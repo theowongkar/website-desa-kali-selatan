@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\VillageProfile;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
 class VillageProfileController extends Controller
@@ -16,6 +17,7 @@ class VillageProfileController extends Controller
 
         // Data Profil Desa
         $profile = VillageProfile::firstOrFail();
+        Gate::authorize('view', $profile);
 
         return view('pages.admin.village-profiles.edit', compact('title', 'profile'));
     }
@@ -24,6 +26,7 @@ class VillageProfileController extends Controller
     {
         // Data Profil Desa
         $profile = VillageProfile::firstOrFail();
+        Gate::authorize('update', $profile);
 
         // Validasi Input
         $validated = $request->validate([
