@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\VillageProfile;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
@@ -16,7 +17,7 @@ class VillageProfileController extends Controller
         $title = 'Edit Profil Desa';
 
         // Data Profil Desa
-        $profile = VillageProfile::firstOrFail();
+        $profile = VillageProfile::first() ?? VillageProfile::defaultProfile();
         Gate::authorize('view', $profile);
 
         return view('pages.admin.village-profiles.edit', compact('title', 'profile'));
@@ -25,7 +26,7 @@ class VillageProfileController extends Controller
     public function update(Request $request)
     {
         // Data Profil Desa
-        $profile = VillageProfile::firstOrFail();
+        $profile = VillageProfile::first() ?? VillageProfile::defaultProfile();
         Gate::authorize('update', $profile);
 
         // Validasi Input
@@ -57,29 +58,47 @@ class VillageProfileController extends Controller
         $oldLogoPath = $profile->logo_path;
         $oldPhotoPath = $profile->photo_path;
 
-        // Upload Logo
-        if ($request->hasFile('logo')) {
-            // Simpan Logo Baru
-            $validated['logo_path'] = $request->file('logo')->store('village-profiles/logos', 'public');
-        }
+        $newLogoPath = null;
+        $newPhotoPath = null;
 
-        // Upload Foto Desa
-        if ($request->hasFile('photo')) {
-            // Simpan Foto Baru
-            $validated['photo_path'] = $request->file('photo')->store('village-profiles/photos', 'public');
-        }
+        try {
+            if ($request->hasFile('logo')) {
+                $newLogoPath = $request->file('logo')
+                    ->store('village-profiles/logos', 'public');
+                $validated['logo_path'] = $newLogoPath;
+            }
 
-        // Update Profil Desa
-        $profile->update(collect($validated)->except(['logo', 'photo'])->toArray());
+            if ($request->hasFile('photo')) {
+                $newPhotoPath = $request->file('photo')
+                    ->store('village-profiles/photos', 'public');
+                $validated['photo_path'] = $newPhotoPath;
+            }
 
-        // Hapus Logo Lama
-        if (isset($validated['logo_path']) && $oldLogoPath) {
-            Storage::disk('public')->delete($oldLogoPath);
-        }
+            DB::transaction(function () use ($profile, $validated) {
+                $profile->update(collect($validated)->except(['logo', 'photo'])->toArray());
+            });
 
-        // Hapus Foto Lama
-        if (isset($validated['photo_path']) && $oldPhotoPath) {
-            Storage::disk('public')->delete($oldPhotoPath);
+            $disk = Storage::disk('public');
+
+            if ($newLogoPath && $oldLogoPath && $newLogoPath !== $oldLogoPath) {
+                $disk->delete($oldLogoPath);
+            }
+
+            if ($newPhotoPath && $oldPhotoPath && $newPhotoPath !== $oldPhotoPath) {
+                $disk->delete($oldPhotoPath);
+            }
+        } catch (\Throwable $exception) {
+            $disk = Storage::disk('public');
+
+            if ($newLogoPath) {
+                $disk->delete($newLogoPath);
+            }
+
+            if ($newPhotoPath) {
+                $disk->delete($newPhotoPath);
+            }
+
+            throw $exception;
         }
 
         return redirect()->route('admin.village-profile.edit')->with('success', 'Profil desa berhasil diperbarui.');

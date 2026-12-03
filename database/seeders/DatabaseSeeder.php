@@ -43,23 +43,23 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Membuat 10 kartu keluarga
-        FamilyCard::factory(100)->create()->each(function ($familyCard) {
+        // FamilyCard::factory(100)->create()->each(function ($familyCard) {
 
-            // Membuat 1 penduduk sebagai kepala keluarga
-            $headOfFamily = Resident::factory()->create([
-                'family_card_id' => $familyCard->id,
-            ]);
+        //     // Membuat 1 penduduk sebagai kepala keluarga
+        //     $headOfFamily = Resident::factory()->create([
+        //         'family_card_id' => $familyCard->id,
+        //     ]);
 
-            // Menetapkan kepala keluarga
-            $familyCard->update([
-                'head_of_family_id' => $headOfFamily->id,
-            ]);
+        //     // Menetapkan kepala keluarga
+        //     $familyCard->update([
+        //         'head_of_family_id' => $headOfFamily->id,
+        //     ]);
 
-            // Membuat 2-4 penduduk tambahan dalam KK
-            Resident::factory(fake()->numberBetween(2, 5))->create([
-                'family_card_id' => $familyCard->id,
-            ]);
-        });
+        //     // Membuat 2-4 penduduk tambahan dalam KK
+        //     Resident::factory(fake()->numberBetween(2, 5))->create([
+        //         'family_card_id' => $familyCard->id,
+        //     ]);
+        // });
 
         // Profil Desa
         VillageProfile::factory()->create();

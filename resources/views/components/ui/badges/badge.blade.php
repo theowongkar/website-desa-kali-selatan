@@ -25,7 +25,7 @@
 
 <span
     {{ $attributes->class([
-        'inline-flex items-center rounded-full font-semibold',
+        'inline-flex items-center rounded-full font-semibold whitespace-nowrap',
         $variants[$variant] ?? $variants['default'],
         $sizes[$size] ?? $sizes['md'],
     ]) }}>

@@ -7,6 +7,7 @@ use App\Models\Post;
 use App\Models\PostCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
@@ -216,38 +217,63 @@ class PostController extends Controller
             ],
         ]);
 
-        // Upload Thumbnail
-        if ($request->hasFile('thumbnail')) {
-            // Hapus Thumbnail Lama
-            if ($post->thumbnail_path) {
-                Storage::disk('public')->delete($post->thumbnail_path);
+        $oldThumbnailPath = $post->thumbnail_path;
+        $oldImagePaths = $post->images()->pluck('image_path')->filter()->all();
+        $newThumbnailPath = null;
+        $newImagePaths = [];
+
+        try {
+            if ($request->hasFile('thumbnail')) {
+                $newThumbnailPath = $request->file('thumbnail')
+                    ->store('posts/thumbnails', 'public');
+                $validated['thumbnail_path'] = $newThumbnailPath;
             }
 
-            // Simpan Thumbnail Baru
-            $validated['thumbnail_path'] = $request->file('thumbnail')
-                ->store('posts/thumbnails', 'public');
-        }
-
-        // Update Postingan
-        $post->update(
-            collect($validated)->except(['thumbnail', 'images'])->toArray()
-        );
-
-        // Upload Gambar Tambahan
-        if ($request->hasFile('images')) {
-            // Hapus Gambar Tambahan Lama
-            foreach ($post->images as $image) {
-                Storage::disk('public')->delete($image->image_path);
+            if ($request->hasFile('images')) {
+                foreach ($request->file('images') as $image) {
+                    $newImagePaths[] = $image->store('posts/images', 'public');
+                }
             }
 
-            $post->images()->delete();
+            DB::transaction(function () use ($post, $validated, $newImagePaths) {
+                $post->update(
+                    collect($validated)->except(['thumbnail', 'images'])->toArray()
+                );
 
-            // Upload Gambar Tambahan Baru
-            foreach ($request->file('images') as $image) {
-                $post->images()->create([
-                    'image_path' => $image->store('posts/images', 'public'),
-                ]);
+                if ($newImagePaths) {
+                    $post->images()->delete();
+
+                    foreach ($newImagePaths as $newImagePath) {
+                        $post->images()->create([
+                            'image_path' => $newImagePath,
+                        ]);
+                    }
+                }
+            });
+
+            $disk = Storage::disk('public');
+
+            if ($newThumbnailPath && $oldThumbnailPath && $newThumbnailPath !== $oldThumbnailPath) {
+                $disk->delete($oldThumbnailPath);
             }
+
+            if ($newImagePaths) {
+                foreach ($oldImagePaths as $oldImagePath) {
+                    $disk->delete($oldImagePath);
+                }
+            }
+        } catch (\Throwable $exception) {
+            $disk = Storage::disk('public');
+
+            if ($newThumbnailPath) {
+                $disk->delete($newThumbnailPath);
+            }
+
+            foreach ($newImagePaths as $newImagePath) {
+                $disk->delete($newImagePath);
+            }
+
+            throw $exception;
         }
 
         return redirect()->route('admin.post.index')->with('success', 'Postingan berhasil diperbarui.');
@@ -257,23 +283,22 @@ class PostController extends Controller
     {
         Gate::authorize('delete', $post);
 
-        // Inisialisasi Data
+        $thumbnailPath = $post->thumbnail_path;
+        $imagePaths = $post->images()->pluck('image_path')->filter()->all();
+
+        DB::transaction(function () use ($post) {
+            $post->delete();
+        });
+
         $disk = Storage::disk('public');
 
-        // Hapus Thumbnail
-        if (filled($post->thumbnail_path)) {
-            $disk->delete($post->thumbnail_path);
+        if (filled($thumbnailPath)) {
+            $disk->delete($thumbnailPath);
         }
 
-        // Hapus Gambar
-        foreach ($post->images as $image) {
-            if (filled($image->image_path)) {
-                $disk->delete($image->image_path);
-            }
+        foreach ($imagePaths as $imagePath) {
+            $disk->delete($imagePath);
         }
-
-        // Hapus Postingan
-        $post->delete();
 
         return redirect()->route('admin.post.index')->with('success', 'Postingan berhasil dihapus.');
     }

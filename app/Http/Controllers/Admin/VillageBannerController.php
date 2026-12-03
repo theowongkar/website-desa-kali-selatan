@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\VillageBanner;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
@@ -97,22 +98,32 @@ class VillageBannerController extends Controller
             ],
         ]);
 
-        // Upload Gambar Banner Baru
-        if ($request->hasFile('image')) {
-            // Hapus Gambar Lama
-            if ($villageBanner->image_path) {
-                Storage::disk('public')->delete($villageBanner->image_path);
+        $oldImagePath = $villageBanner->image_path;
+        $newImagePath = null;
+
+        try {
+            if ($request->hasFile('image')) {
+                $newImagePath = $request->file('image')
+                    ->store('village-banners', 'public');
+                $validated['image_path'] = $newImagePath;
             }
 
-            // Simpan Gambar Baru
-            $validated['image_path'] = $request->file('image')
-                ->store('village-banners', 'public');
-        }
+            DB::transaction(function () use ($villageBanner, $validated) {
+                $villageBanner->update(
+                    collect($validated)->except('image')->toArray()
+                );
+            });
 
-        // Perbarui Banner Hero
-        $villageBanner->update(
-            collect($validated)->except('image')->toArray()
-        );
+            if ($newImagePath && $oldImagePath && $newImagePath !== $oldImagePath) {
+                Storage::disk('public')->delete($oldImagePath);
+            }
+        } catch (\Throwable $exception) {
+            if ($newImagePath) {
+                Storage::disk('public')->delete($newImagePath);
+            }
+
+            throw $exception;
+        }
 
         return redirect()->route('admin.village-banner.index')->with('success', 'Banner hero berhasil diperbarui.');
     }
@@ -121,13 +132,15 @@ class VillageBannerController extends Controller
     {
         Gate::authorize('delete', $villageBanner);
 
-        // Hapus Gambar Banner
-        if ($villageBanner->image_path) {
-            Storage::disk('public')->delete($villageBanner->image_path);
-        }
+        $imagePath = $villageBanner->image_path;
 
-        // Hapus Banner Hero
-        $villageBanner->delete();
+        DB::transaction(function () use ($villageBanner) {
+            $villageBanner->delete();
+        });
+
+        if ($imagePath) {
+            Storage::disk('public')->delete($imagePath);
+        }
 
         return redirect()->route('admin.village-banner.index')->with('success', 'Banner hero berhasil dihapus.');
     }

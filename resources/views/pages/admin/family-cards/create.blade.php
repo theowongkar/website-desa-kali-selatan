@@ -48,7 +48,7 @@
                         <div>
                             <x-ui.texts.article-title content="Tambah Kartu Keluarga" />
                             <x-ui.texts.description
-                                content="Tambahkan data kartu keluarga beserta informasi alamat dan kepala keluarga." />
+                                content="Tambahkan data kartu keluarga dan alamat. Kepala keluarga dapat ditentukan setelah data penduduk ditambahkan." />
                         </div>
                     </div>
 
@@ -59,28 +59,17 @@
                             placeholder="Masukkan nomor KK (16 digit)" :value="old('no_kk')" maxlength="16"
                             inputmode="numeric" required />
 
-                        {{-- Kepala Keluarga --}}
-                        <x-ui.forms.select name="head_of_family_id" label="Kepala Keluarga">
-                            <option value="">Pilih Kepala Keluarga</option>
-
-                            @foreach ($residents as $resident)
-                                <option value="{{ $resident->id }}" @selected((string) old('head_of_family_id') === (string) $resident->id)>
-                                    {{ $resident->name }} - {{ $resident->nik }}
-                                </option>
-                            @endforeach
-                        </x-ui.forms.select>
-
                         {{-- Dusun --}}
                         <x-ui.forms.input name="hamlet" label="Dusun" placeholder="Masukkan nama dusun"
                             :value="old('hamlet')" required />
 
                         {{-- RT --}}
                         <x-ui.forms.input name="rt" label="RT" placeholder="Contoh: 001" :value="old('rt')"
-                            maxlength="3" inputmode="numeric" required />
+                            minlength="3" maxlength="3" inputmode="numeric" required />
 
                         {{-- RW --}}
                         <x-ui.forms.input name="rw" label="RW" placeholder="Contoh: 001" :value="old('rw')"
-                            maxlength="3" inputmode="numeric" required />
+                            minlength="3" maxlength="3" inputmode="numeric" required />
 
                         {{-- Desa --}}
                         <x-ui.forms.input name="village" label="Desa" placeholder="Masukkan nama desa"

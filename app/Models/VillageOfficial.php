@@ -23,4 +23,14 @@ class VillageOfficial extends Model
             'sort_order' => 'integer',
         ];
     }
+
+    public static function defaultOfficial(): static
+    {
+        return new static([
+            'name' => '-',
+            'photo_path' => null,
+            'position' => 'Kepala Desa',
+            'sort_order' => 1,
+        ]);
+    }
 }

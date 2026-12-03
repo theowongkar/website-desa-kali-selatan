@@ -11,7 +11,6 @@ use Illuminate\Support\Facades\Cache;
 
 class PostController extends Controller
 {
-
     public function index(Request $request)
     {
         // Judul Halaman
@@ -50,7 +49,7 @@ class PostController extends Controller
         }
 
         // Profil Desa
-        $villageProfile = VillageProfile::first();
+        $villageProfile = VillageProfile::first() ?? VillageProfile::defaultProfile();
 
         return view('pages.public.posts.index', compact('title', 'posts', 'categories', 'villageProfile'));
     }

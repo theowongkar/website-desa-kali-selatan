@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\FamilyCard;
-use App\Models\Resident;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -99,10 +99,7 @@ class FamilyCardController extends Controller
         // Judul Halaman
         $title = 'Tambah Kartu Keluarga';
 
-        // Data Kepala Keluarga
-        $residents = Resident::orderBy('name')->get();
-
-        return view('pages.admin.family-cards.create', compact('title', 'residents'));
+        return view('pages.admin.family-cards.create', compact('title'));
     }
 
     public function store(Request $request)
@@ -118,11 +115,6 @@ class FamilyCardController extends Controller
                 'regex:/^[0-9]+$/',
                 'unique:family_cards,no_kk',
             ],
-            'head_of_family_id' => [
-                'nullable',
-                'integer',
-                'exists:residents,id',
-            ],
             'address' => [
                 'required',
                 'string',
@@ -130,14 +122,12 @@ class FamilyCardController extends Controller
             'rt' => [
                 'required',
                 'string',
-                'max:3',
-                'regex:/^[0-9]+$/',
+                'regex:/^[0-9]{3}$/',
             ],
             'rw' => [
                 'required',
                 'string',
-                'max:3',
-                'regex:/^[0-9]+$/',
+                'regex:/^[0-9]{3}$/',
             ],
             'hamlet' => [
                 'required',
@@ -176,31 +166,46 @@ class FamilyCardController extends Controller
             ],
         ]);
 
-        // Upload File Kartu Keluarga
-        if ($request->hasFile('kk')) {
-            $validated['kk_path'] = $request->file('kk')
-                ->store('family-cards', 'public');
-        }
+        $kkPath = null;
 
-        // Simpan Kartu Keluarga
-        FamilyCard::create(
-            collect($validated)->except('kk')->toArray()
-        );
+        try {
+            if ($request->hasFile('kk')) {
+                $kkPath = $request->file('kk')->store('family-cards', 'public');
+                $validated['kk_path'] = $kkPath;
+            }
+
+            DB::transaction(function () use ($validated) {
+                FamilyCard::create(
+                    collect($validated)->except('kk')->toArray()
+                );
+            });
+        } catch (\Throwable $exception) {
+            if ($kkPath) {
+                Storage::disk('public')->delete($kkPath);
+            }
+
+            throw $exception;
+        }
 
         return redirect()->route('admin.family-card.index')->with('success', 'Kartu keluarga berhasil ditambahkan.');
     }
 
-    public function edit(FamilyCard $familyCard)
+    public function edit(Request $request, FamilyCard $familyCard)
     {
         Gate::authorize('update', $familyCard);
 
         // Judul Halaman
         $title = 'Edit Kartu Keluarga';
 
-        // Data Kepala Keluarga
-        $residents = Resident::orderBy('name')->get();
+        // Penduduk yang dapat dipilih sebagai kepala keluarga
+        $residents = $familyCard->residents()->orderBy('name')->get();
+        $editingResident = $residents->firstWhere('id', $request->query('edit_resident'));
+        $showResidentCreateForm = $request->boolean('add_resident') && ! $editingResident;
 
-        return view('pages.admin.family-cards.edit', compact('title', 'residents', 'familyCard'));
+        return view(
+            'pages.admin.family-cards.edit',
+            compact('title', 'residents', 'familyCard', 'editingResident', 'showResidentCreateForm')
+        );
     }
 
     public function update(Request $request, FamilyCard $familyCard)
@@ -219,7 +224,9 @@ class FamilyCardController extends Controller
             'head_of_family_id' => [
                 'nullable',
                 'integer',
-                'exists:residents,id',
+                Rule::exists('residents', 'id')->where(
+                    fn($query) => $query->where('family_card_id', $familyCard->id)
+                ),
             ],
             'address' => [
                 'required',
@@ -228,14 +235,12 @@ class FamilyCardController extends Controller
             'rt' => [
                 'required',
                 'string',
-                'max:3',
-                'regex:/^[0-9]+$/',
+                'regex:/^[0-9]{3}$/',
             ],
             'rw' => [
                 'required',
                 'string',
-                'max:3',
-                'regex:/^[0-9]+$/',
+                'regex:/^[0-9]{3}$/',
             ],
             'hamlet' => [
                 'required',
@@ -274,23 +279,31 @@ class FamilyCardController extends Controller
             ],
         ]);
 
-        // Upload File Kartu Keluarga
-        if ($request->hasFile('kk')) {
-            // Simpan File Kartu Keluarga Baru
-            $newFile = $request->file('kk')->store('family-cards', 'public');
+        $oldKkPath = $familyCard->kk_path;
+        $newKkPath = null;
 
-            // Hapus File Kartu Keluarga Lama
-            if ($familyCard->kk_path) {
-                Storage::disk('public')->delete($familyCard->kk_path);
+        try {
+            if ($request->hasFile('kk')) {
+                $newKkPath = $request->file('kk')->store('family-cards', 'public');
+                $validated['kk_path'] = $newKkPath;
             }
 
-            $validated['kk_path'] = $newFile;
+            DB::transaction(function () use ($familyCard, $validated) {
+                $familyCard->update(
+                    collect($validated)->except('kk')->toArray()
+                );
+            });
+        } catch (\Throwable $exception) {
+            if ($newKkPath) {
+                Storage::disk('public')->delete($newKkPath);
+            }
+
+            throw $exception;
         }
 
-        // Update Kartu Keluarga
-        $familyCard->update(
-            collect($validated)->except('kk')->toArray()
-        );
+        if ($newKkPath && $oldKkPath && $newKkPath !== $oldKkPath) {
+            Storage::disk('public')->delete($oldKkPath);
+        }
 
         return redirect()->route('admin.family-card.index')->with('success', 'Kartu keluarga berhasil diperbarui.');
     }
@@ -299,22 +312,24 @@ class FamilyCardController extends Controller
     {
         Gate::authorize('delete', $familyCard);
 
+        $kkPath = $familyCard->kk_path;
+        $residentKtpPaths = $familyCard->residents
+            ->pluck('ktp_path')
+            ->filter();
+
+        DB::transaction(function () use ($familyCard) {
+            $familyCard->delete();
+        });
+
         $disk = Storage::disk('public');
 
-        // Hapus file KK
-        if (filled($familyCard->kk_path)) {
-            $disk->delete($familyCard->kk_path);
+        if (filled($kkPath)) {
+            $disk->delete($kkPath);
         }
 
-        // Hapus file KTP seluruh anggota KK
-        foreach ($familyCard->residents as $resident) {
-            if (filled($resident->ktp_path)) {
-                $disk->delete($resident->ktp_path);
-            }
+        foreach ($residentKtpPaths as $residentKtpPath) {
+            $disk->delete($residentKtpPath);
         }
-
-        // Hapus data KK dan penduduk terkait
-        $familyCard->delete();
 
         return redirect()->route('admin.family-card.index')->with('success', 'Kartu keluarga berhasil dihapus.');
     }

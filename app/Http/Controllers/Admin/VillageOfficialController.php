@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\VillageOfficial;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
@@ -114,20 +115,30 @@ class VillageOfficialController extends Controller
             ],
         ]);
 
-        // Upload Foto
-        if ($request->hasFile('photo')) {
-            // Hapus Foto Lama
-            if ($villageOfficial->photo_path) {
-                Storage::disk('public')->delete($villageOfficial->photo_path);
+        $oldPhotoPath = $villageOfficial->photo_path;
+        $newPhotoPath = null;
+
+        try {
+            if ($request->hasFile('photo')) {
+                $newPhotoPath = $request->file('photo')
+                    ->store('village-officials', 'public');
+                $validated['photo_path'] = $newPhotoPath;
             }
 
-            // Simpan Foto Baru
-            $validated['photo_path'] = $request->file('photo')
-                ->store('village-officials', 'public');
-        }
+            DB::transaction(function () use ($villageOfficial, $validated) {
+                $villageOfficial->update(collect($validated)->except('photo')->toArray());
+            });
 
-        // Update Perangkat Desa
-        $villageOfficial->update(collect($validated)->except('photo')->toArray());
+            if ($newPhotoPath && $oldPhotoPath && $newPhotoPath !== $oldPhotoPath) {
+                Storage::disk('public')->delete($oldPhotoPath);
+            }
+        } catch (\Throwable $exception) {
+            if ($newPhotoPath) {
+                Storage::disk('public')->delete($newPhotoPath);
+            }
+
+            throw $exception;
+        }
 
         return redirect()->route('admin.village-official.index')->with('success', 'Perangkat desa berhasil diperbarui.');
     }
@@ -136,13 +147,15 @@ class VillageOfficialController extends Controller
     {
         Gate::authorize('delete', $villageOfficial);
 
-        // Hapus Foto
-        if ($villageOfficial->photo_path) {
-            Storage::disk('public')->delete($villageOfficial->photo_path);
-        }
+        $photoPath = $villageOfficial->photo_path;
 
-        // Hapus Perangkat Desa
-        $villageOfficial->delete();
+        DB::transaction(function () use ($villageOfficial) {
+            $villageOfficial->delete();
+        });
+
+        if ($photoPath) {
+            Storage::disk('public')->delete($photoPath);
+        }
 
         return redirect()->route('admin.village-official.index')->with('success', 'Perangkat desa berhasil dihapus.');
     }

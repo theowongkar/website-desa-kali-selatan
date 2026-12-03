@@ -9,23 +9,23 @@ use App\Models\Resident;
 use App\Models\VillageBanner;
 use App\Models\VillageOfficial;
 use App\Models\VillageProfile;
-use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
     public function home()
     {
         // Judul Halaman
-        $title = "Beranda";
+        $title = 'Beranda';
 
         // Banner Desa
         $villageBanners = VillageBanner::latest()->take(7)->get();
 
         // Kepala Desa
-        $villageHead = VillageOfficial::where('position', 'Kepala Desa')->first();
+        $villageHead = VillageOfficial::where('position', 'Kepala Desa')->first()
+            ?? VillageOfficial::defaultOfficial();
 
         // Profil Desa
-        $villageProfile = VillageProfile::first();
+        $villageProfile = VillageProfile::first() ?? VillageProfile::defaultProfile();
 
         // Struktur Organisasi
         $villageOfficials = VillageOfficial::orderBy('sort_order', 'ASC')->limit(4)->get();
@@ -57,10 +57,10 @@ class HomeController extends Controller
     public function about()
     {
         // Judul Halaman
-        $title = "Profil Desa";
+        $title = 'Profil Desa';
 
         // Profil Desa
-        $villageProfile = VillageProfile::first();
+        $villageProfile = VillageProfile::first() ?? VillageProfile::defaultProfile();
 
         // Struktur Organisasi
         $villageOfficials = VillageOfficial::orderBy('sort_order', 'ASC')->get();

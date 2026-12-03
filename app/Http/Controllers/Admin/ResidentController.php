@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\FamilyCard;
 use App\Models\Resident;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -102,7 +103,7 @@ class ResidentController extends Controller
         return view('pages.admin.residents.index', compact('title', 'hamlets', 'residents'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
         Gate::authorize('create', Resident::class);
 
@@ -114,9 +115,14 @@ class ResidentController extends Controller
             ->orderBy('no_kk')
             ->get();
 
+        $selectedFamilyCardId = $familyCards->firstWhere(
+            'id',
+            $request->query('family_card_id')
+        )?->id;
+
         return view(
             'pages.admin.residents.create',
-            compact('title', 'familyCards')
+            compact('title', 'familyCards', 'selectedFamilyCardId')
         );
     }
 
@@ -137,6 +143,12 @@ class ResidentController extends Controller
                 'required',
                 'integer',
                 'exists:family_cards,id',
+            ],
+            'return_to_family_card_id' => [
+                'nullable',
+                'integer',
+                'exists:family_cards,id',
+                'same:family_card_id',
             ],
             'name' => [
                 'required',
@@ -186,16 +198,32 @@ class ResidentController extends Controller
             ],
         ]);
 
-        // Upload File KTP
-        if ($request->hasFile('ktp')) {
-            $validated['ktp_path'] = $request->file('ktp')
-                ->store('residents', 'public');
+        $ktpPath = null;
+
+        try {
+            if ($request->hasFile('ktp')) {
+                $ktpPath = $request->file('ktp')->store('residents', 'public');
+                $validated['ktp_path'] = $ktpPath;
+            }
+
+            DB::transaction(function () use ($validated) {
+                Resident::create(
+                    collect($validated)->except(['ktp', 'return_to_family_card_id'])->toArray()
+                );
+            });
+        } catch (\Throwable $exception) {
+            if ($ktpPath) {
+                Storage::disk('public')->delete($ktpPath);
+            }
+
+            throw $exception;
         }
 
-        // Simpan Data Penduduk
-        Resident::create(
-            collect($validated)->except('ktp')->toArray()
-        );
+        if (! empty($validated['return_to_family_card_id'])) {
+            return redirect()
+                ->route('admin.family-card.edit', $validated['return_to_family_card_id'])
+                ->with('success', 'Data penduduk berhasil ditambahkan. Silakan pilih sebagai kepala keluarga.');
+        }
 
         return redirect()
             ->route('admin.resident.index')
@@ -233,6 +261,12 @@ class ResidentController extends Controller
                 'integer',
                 'exists:family_cards,id',
             ],
+            'return_to_family_card_id' => [
+                'nullable',
+                'integer',
+                'exists:family_cards,id',
+                'same:family_card_id',
+            ],
             'name' => [
                 'required',
                 'string',
@@ -281,40 +315,80 @@ class ResidentController extends Controller
             ],
         ]);
 
-        // Upload File KTP
-        if ($request->hasFile('ktp')) {
-            // Simpan File KTP Baru
-            $newFile = $request->file('ktp')->store('residents', 'public');
+        $oldKtpPath = $resident->ktp_path;
+        $newKtpPath = null;
 
-            // Hapus File KTP Lama
-            if ($resident->ktp_path) {
-                Storage::disk('public')->delete($resident->ktp_path);
+        try {
+            if ($request->hasFile('ktp')) {
+                $newKtpPath = $request->file('ktp')->store('residents', 'public');
+                $validated['ktp_path'] = $newKtpPath;
             }
 
-            $validated['ktp_path'] = $newFile;
+            $previousFamilyCardId = $resident->family_card_id;
+            $newFamilyCardId = (int) $validated['family_card_id'];
+
+            DB::transaction(function () use ($resident, $validated, $previousFamilyCardId, $newFamilyCardId) {
+                $resident->update(
+                    collect($validated)->except(['ktp', 'return_to_family_card_id'])->toArray()
+                );
+
+                if ($previousFamilyCardId !== $newFamilyCardId) {
+                    FamilyCard::query()
+                        ->whereKey($previousFamilyCardId)
+                        ->where('head_of_family_id', $resident->id)
+                        ->update(['head_of_family_id' => null]);
+                }
+            });
+        } catch (\Throwable $exception) {
+            if ($newKtpPath) {
+                Storage::disk('public')->delete($newKtpPath);
+            }
+
+            throw $exception;
         }
 
-        // Update Data Penduduk
-        $resident->update(
-            collect($validated)->except('ktp')->toArray()
-        );
+        if ($newKtpPath && $oldKtpPath && $newKtpPath !== $oldKtpPath) {
+            Storage::disk('public')->delete($oldKtpPath);
+        }
+
+        if (! empty($validated['return_to_family_card_id'])) {
+            return redirect()
+                ->route('admin.family-card.edit', $validated['return_to_family_card_id'])
+                ->with('success', 'Data penduduk berhasil diperbarui.');
+        }
 
         return redirect()->route('admin.resident.index')->with('success', 'Data penduduk berhasil diperbarui.');
     }
 
-    public function destroy(Resident $resident)
+    public function destroy(Request $request, Resident $resident)
     {
         Gate::authorize('delete', $resident);
 
-        $disk = Storage::disk('public');
+        $validated = $request->validate([
+            'return_to_family_card_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('family_cards', 'id')->where(
+                    fn ($query) => $query->where('id', $resident->family_card_id)
+                ),
+            ],
+        ]);
 
-        // Hapus file KTP
-        if (filled($resident->ktp_path)) {
-            $disk->delete($resident->ktp_path);
+        $ktpPath = $resident->ktp_path;
+
+        DB::transaction(function () use ($resident) {
+            $resident->delete();
+        });
+
+        if (filled($ktpPath)) {
+            Storage::disk('public')->delete($ktpPath);
         }
 
-        // Hapus data penduduk
-        $resident->delete();
+        if (! empty($validated['return_to_family_card_id'])) {
+            return redirect()
+                ->route('admin.family-card.edit', $validated['return_to_family_card_id'])
+                ->with('success', 'Data penduduk berhasil dihapus.');
+        }
 
         return redirect()->route('admin.resident.index')->with('success', 'Data penduduk berhasil dihapus.');
     }

@@ -34,6 +34,9 @@
         <x-ui.cards.card class="p-5">
             <form action="{{ route('admin.resident.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
+                @if ($selectedFamilyCardId)
+                    <input type="hidden" name="return_to_family_card_id" value="{{ $selectedFamilyCardId }}">
+                @endif
 
                 <section class="space-y-5">
                     {{-- Header --}}
@@ -64,7 +67,7 @@
                             <option value="">Pilih Kartu Keluarga</option>
 
                             @foreach ($familyCards as $familyCard)
-                                <option value="{{ $familyCard->id }}" @selected((string) old('family_card_id') === (string) $familyCard->id)>
+                                <option value="{{ $familyCard->id }}" @selected((string) old('family_card_id', $selectedFamilyCardId) === (string) $familyCard->id)>
                                     {{ $familyCard->no_kk }}
                                     - {{ $familyCard->address }}
                                 </option>

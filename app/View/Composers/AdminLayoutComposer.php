@@ -17,7 +17,8 @@ class AdminLayoutComposer
 
     public function compose(View $view): void
     {
-        $villageProfile = VillageProfile::query()->first();
+        $villageProfile = VillageProfile::query()->first()
+            ?? VillageProfile::defaultProfile();
 
         $view->with('villageProfile', $villageProfile);
     }

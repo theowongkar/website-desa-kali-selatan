@@ -10,14 +10,13 @@ use App\Models\User;
 use App\Models\VillageOfficial;
 use App\Models\VillageProfile;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
     public function dashboard()
     {
         // Judul Halaman
-        $title = "Dashboard";
+        $title = 'Dashboard';
 
         // Data Informasi
         $informations = $this->getInformationData();
@@ -32,7 +31,7 @@ class DashboardController extends Controller
         $posts = $this->getPostData();
 
         // Profil Desa
-        $villageProfile = VillageProfile::first();
+        $villageProfile = VillageProfile::first() ?? VillageProfile::defaultProfile();
 
         return view(
             'pages.admin.dashboard',
@@ -50,7 +49,7 @@ class DashboardController extends Controller
     private function getInformationData(): array
     {
         return [
-            'villageName' => VillageProfile::value('village'),
+            'villageName' => VillageProfile::value('village') ?? 'Desa',
             'villageHead' => VillageOfficial::where('position', 'Kepala Desa')->value('name'),
         ];
     }
@@ -113,7 +112,7 @@ class DashboardController extends Controller
             function ($range) use ($residents) {
                 $ageGroup = $residents->filter(
                     function ($resident) use ($range) {
-                        if (!$resident->date_of_birth) {
+                        if (! $resident->date_of_birth) {
                             return false;
                         }
 

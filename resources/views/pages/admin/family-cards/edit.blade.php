@@ -73,17 +73,25 @@
                             @endforeach
                         </x-ui.forms.select>
 
+                        @if ($residents->isEmpty())
+                            <x-ui.alerts.alert type="warning" duration="0" title="Keterangan"
+                                class="sm:col-span-2">
+                                KK ini belum memiliki anggota. Tambahkan anggota pada bagian bawah halaman ini agar
+                                dapat dipilih sebagai kepala keluarga.
+                            </x-ui.alerts.alert>
+                        @endif
+
                         {{-- Dusun --}}
                         <x-ui.forms.input name="hamlet" label="Dusun" placeholder="Masukkan nama dusun"
                             :value="old('hamlet', $familyCard->hamlet)" required />
 
                         {{-- RT --}}
                         <x-ui.forms.input name="rt" label="RT" placeholder="Contoh: 001" :value="old('rt', $familyCard->rt)"
-                            maxlength="3" inputmode="numeric" required />
+                            minlength="3" maxlength="3" inputmode="numeric" required />
 
                         {{-- RW --}}
                         <x-ui.forms.input name="rw" label="RW" placeholder="Contoh: 001" :value="old('rw', $familyCard->rw)"
-                            maxlength="3" inputmode="numeric" required />
+                            minlength="3" maxlength="3" inputmode="numeric" required />
 
                         {{-- Desa --}}
                         <x-ui.forms.input name="village" label="Desa" placeholder="Masukkan nama desa"
@@ -155,6 +163,50 @@
                 </div>
             </form>
         </x-ui.cards.card>
+
+        @include('pages.admin.family-cards.partials.residents')
+
+        @if ($showResidentCreateForm || $editingResident)
+            <x-ui.cards.card id="resident-form" class="space-y-4 p-5">
+                <div>
+                    <x-ui.texts.article-title
+                        :content="$editingResident ? 'Edit Data Penduduk' : 'Tambah Penduduk'" />
+                    <x-ui.texts.description
+                        :content="$editingResident
+                            ? 'Perbarui data anggota keluarga ini.'
+                            : 'Data penduduk akan langsung ditambahkan ke KK ini.'" />
+                </div>
+
+                <form
+                    action="{{ $editingResident
+                        ? route('admin.resident.update', $editingResident)
+                        : route('admin.resident.store') }}"
+                    method="POST" enctype="multipart/form-data" class="space-y-5">
+                    @csrf
+                    @if ($editingResident)
+                        @method('PUT')
+                    @endif
+
+                    <input type="hidden" name="family_card_id" value="{{ $familyCard->id }}">
+                    <input type="hidden" name="return_to_family_card_id" value="{{ $familyCard->id }}">
+
+                    @include('pages.admin.family-cards.partials.resident-fields', [
+                        'resident' => $editingResident,
+                    ])
+
+                    <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                        <a href="{{ route('admin.family-card.edit', $familyCard) }}#residents"
+                            class="inline-flex items-center justify-center rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50">
+                            Batal
+                        </a>
+                        <button type="submit"
+                            class="inline-flex items-center justify-center rounded-lg border border-green-600 bg-green-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-green-700">
+                            Simpan Penduduk
+                        </button>
+                    </div>
+                </form>
+            </x-ui.cards.card>
+        @endif
     </x-layouts.container>
 
 </x-layouts.admin>

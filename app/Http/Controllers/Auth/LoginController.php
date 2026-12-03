@@ -13,10 +13,10 @@ class LoginController extends Controller
     public function login()
     {
         // Judul Halaman
-        $title = "Masuk";
+        $title = 'Masuk';
 
         // Profil Desa
-        $villageProfile = VillageProfile::first();
+        $villageProfile = VillageProfile::first() ?? VillageProfile::defaultProfile();
 
         return view('pages.auth.login', compact('title', 'villageProfile'));
     }
